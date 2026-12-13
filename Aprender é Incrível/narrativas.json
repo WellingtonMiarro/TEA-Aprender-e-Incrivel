@@ -1,0 +1,25 @@
+{
+  "contato": "Coordenação pedagógica da escola (entregue impresso ou peça o contato do professor responsável)",
+  "narrativas": [
+    {
+      "id": "exemplo-1",
+      "exemplo": true,
+      "titulo": "O dia em que ele pediu para ficar",
+      "autoria": "Exemplo ilustrativo",
+      "sobre": "Mãe de um adolescente autista",
+      "tags": ["Escola", "Conquistas"],
+      "data": "2026-09-01",
+      "texto": "Este é um texto fictício, criado só para mostrar como as histórias aparecem aqui.\n\nNo primeiro ano do ensino médio, meu filho chorava no portão quase todos os dias. O barulho do intervalo, a troca de salas, os rostos novos: tudo era demais. Eu saía do trabalho mais cedo para buscá-lo antes do horário.\n\nA virada veio quando a professora do AEE sentou com a gente e perguntou o que ajudava em casa. Contei que ele se acalmava com a rotina escrita na geladeira. Na semana seguinte, ele tinha um quadro de rotina colado no caderno e um canto combinado na biblioteca para os momentos difíceis.\n\nNão foi mágica. Teve dia ruim, teve recaída. Mas em outubro ele me ligou no meio da tarde e disse: \"Mãe, hoje não precisa vir mais cedo. Eu quero ficar para a aula de programação.\" Eu chorei no ônibus. De alegria, dessa vez."
+    },
+    {
+      "id": "exemplo-2",
+      "exemplo": true,
+      "titulo": "Aprendi a pedir ajuda",
+      "autoria": "Exemplo ilustrativo",
+      "sobre": "Mãe de uma estudante com TDAH e dislexia",
+      "tags": ["Diagnóstico", "Rede de apoio", "Direitos"],
+      "data": "2026-08-20",
+      "texto": "Este é um texto fictício, criado só para mostrar como as histórias aparecem aqui.\n\nPor anos, ouvi que minha filha era preguiçosa, que não prestava atenção porque não queria. Eu mesma cheguei a acreditar. Ela lia devagar, trocava letras, esquecia os cadernos, e as notas não refletiam o quanto ela se esforçava.\n\nO diagnóstico veio aos 14 anos. Junto com ele, veio um alívio estranho: não era falta de vontade. Descobri que existe uma lei que garante acompanhamento na escola para estudantes com dislexia e TDAH, e fui conversar com a coordenação levando o laudo e muitas dúvidas.\n\nHoje ela faz as provas com leitura em voz alta e mais tempo, e senta perto da professora. Continua sendo difícil em algumas matérias, mas ela voltou a gostar de ir para a escola. O que eu diria para outra mãe? Não espere ter todas as respostas para pedir ajuda."
+    }
+  ]
+}

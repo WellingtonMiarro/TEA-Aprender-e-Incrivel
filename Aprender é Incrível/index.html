@@ -1,0 +1,1243 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Aprender é Incrível</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --surface-2:#ECF0F5; --ink:#17212E; --muted:#4F5D6E; --line:#D6DDE6;
+  --primary:#1D5FA8; --primary-ink:#FFFFFF; --focus:#F2B705;
+  --est:#16806F; --guia:#5A4A99; --narr:#A8386A; --cart:#A86C12;
+  --ok:#1E7D46; --warn:#B45309;
+  --shadow:0 1px 2px rgba(23,33,46,.06),0 8px 24px -14px rgba(23,33,46,.28);
+  --r:14px;
+  --f-head:"Lexend",system-ui,"Segoe UI",sans-serif;
+  --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --fs:17px; --ls:0; --lh:1.6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0F141B; --surface:#171F2A; --surface-2:#1E2835; --ink:#E8EDF4; --muted:#A0ADBD; --line:#2C3847;
+    --primary:#72AAF0; --primary-ink:#0F141B; --focus:#F2C94C;
+    --est:#3CC0AB; --guia:#A898E6; --narr:#EC82AE; --cart:#E6B452;
+    --ok:#4CC286; --warn:#F0A04B;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -16px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0F141B; --surface:#171F2A; --surface-2:#1E2835; --ink:#E8EDF4; --muted:#A0ADBD; --line:#2C3847;
+  --primary:#72AAF0; --primary-ink:#0F141B; --focus:#F2C94C;
+  --est:#3CC0AB; --guia:#A898E6; --narr:#EC82AE; --cart:#E6B452;
+  --ok:#4CC286; --warn:#F0A04B;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px -16px rgba(0,0,0,.7);
+}
+body.contraste{
+  --bg:#000; --surface:#000; --surface-2:#111; --ink:#FFF; --muted:#FFF; --line:#FFF;
+  --primary:#FFE600; --primary-ink:#000; --focus:#00E5FF;
+  --est:#FFE600; --guia:#FFE600; --narr:#FFE600; --cart:#FFE600; --ok:#7CFF7C; --warn:#FFB86B;
+  --shadow:none; color-scheme:dark;
+}
+body.leitura{ --ls:.04em; --lh:1.85; }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font-family:var(--f-body);font-size:var(--fs);line-height:var(--lh);letter-spacing:var(--ls);padding-inline:16px;padding-block:0 48px}
+body.leitura p, body.leitura li{word-spacing:.12em}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.2;text-wrap:balance;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(1.55rem,3.6vw,2.1rem);font-weight:600}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0}
+ul{margin:0}
+a{color:var(--primary)}
+button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.muted{color:var(--muted)}
+.eyebrow{font-family:var(--f-head);font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.08rem;color:var(--muted);max-width:62ch}
+
+/* Top */
+.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:16px 12px}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:46px;height:46px;flex:none}
+.brand-name{font-family:var(--f-head);font-weight:700;font-size:1.25rem;line-height:1.1}
+.brand-sub{font-size:.85rem;color:var(--muted)}
+.a11y{display:flex;flex-wrap:wrap;gap:6px}
+.a11y button{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:6px 10px;font-size:.85rem;font-weight:700;display:inline-flex;gap:6px;align-items:center}
+.a11y button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav.main{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--bg);padding-block:6px 10px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.navlist{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.navlist button{--c:var(--primary);flex:none;border:0;background:transparent;border-radius:10px;padding:10px 14px;font-family:var(--f-head);font-weight:500;font-size:.95rem;color:var(--muted);position:relative;white-space:nowrap}
+.navlist button:hover{background:var(--surface-2);color:var(--ink)}
+.navlist button[aria-current="page"]{color:var(--ink);background:var(--surface)}
+.navlist button[aria-current="page"]::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:3px;background:var(--c)}
+
+/* Common */
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 16px;font-family:var(--f-head);font-weight:500;font-size:.95rem;line-height:1.2}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--primary);color:var(--primary-ink);border-color:var(--primary)}
+.btn.small{padding:6px 12px;font-size:.85rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.stack{display:grid;gap:14px;align-content:start}
+.stack > .tag,.stack > .dev-badge,.stack > .eyebrow{justify-self:start}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.section-head .stack{gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:.9rem;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted)}
+.notice{border:1.5px solid var(--line);border-left:5px solid var(--c,var(--primary));background:var(--surface);border-radius:10px;padding:12px 16px;font-size:.95rem}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+input[type=text],input[type=search],textarea,select{width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;min-height:120px}
+label.lbl{font-weight:700;display:block;margin-bottom:6px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
+.check input{margin-top:5px;width:18px;height:18px;flex:none;accent-color:var(--primary)}
+
+/* Home */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;margin-bottom:28px}
+.hero h1{font-size:clamp(2rem,5vw,3.1rem);font-weight:700;line-height:1.08}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.hero .stack{gap:16px}
+.hero-art{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.hero-art svg{width:100%;height:auto;display:block}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}
+.area{--c:var(--primary);text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:18px;display:grid;gap:10px;align-content:start;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.area:hover{transform:translateY(-3px);border-color:var(--c)}
+.area .ico{width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,var(--surface));color:var(--c);display:grid;place-items:center}
+.area h3{font-size:1.1rem}
+.area p{color:var(--muted);font-size:.95rem}
+.area .go{font-family:var(--f-head);font-weight:600;font-size:.9rem;color:var(--c)}
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:28px}
+.principle{padding:16px 18px;border-radius:var(--r);background:var(--surface-2)}
+.principle b{font-family:var(--f-head);display:block;margin-bottom:4px}
+
+/* Estudante */
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.subnav button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-family:var(--f-head);font-weight:500;font-size:.92rem;display:inline-flex;gap:8px;align-items:center}
+.subnav button[aria-pressed="true"]{background:var(--est);border-color:var(--est);color:var(--surface)}
+body.contraste .subnav button[aria-pressed="true"]{color:#000}
+.progress{display:flex;align-items:center;gap:12px;font-size:.9rem;color:var(--muted);font-weight:700}
+.progress .bar{width:160px;height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.progress .bar i{display:block;height:100%;background:var(--est);width:0;transition:width .4s}
+.act{display:grid;gap:14px}
+[data-subpage] > .act + .act{margin-top:16px}
+.act h3{display:flex;gap:10px;align-items:center}
+.act h3 .n{font-size:.8rem;font-weight:600;color:var(--est);background:color-mix(in srgb,var(--est) 12%,var(--surface));border-radius:8px;padding:2px 8px}
+.emo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.emo{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 6px;display:grid;justify-items:center;gap:4px;font-weight:700;font-size:.9rem}
+.emo span{font-size:2rem;line-height:1}
+.emo[aria-pressed="true"]{border-color:var(--est);background:color-mix(in srgb,var(--est) 12%,var(--surface))}
+.scale10{display:flex;flex-wrap:wrap;gap:6px}
+.scale10 button{width:44px;height:44px;border-radius:10px;border:2px solid transparent;font-weight:700;color:#fff;font-family:var(--f-head)}
+.scale10 button[aria-pressed="true"]{border-color:var(--ink);transform:scale(1.08)}
+.quiz{display:grid;gap:8px}
+.quiz .q{font-weight:700;font-size:1.05rem}
+.quiz button.opt{text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:12px 14px;font-weight:700}
+.quiz button.opt.certa{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.quiz button.opt.errada{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--surface))}
+.feedback{font-weight:700;padding:10px 14px;border-radius:10px;background:var(--surface-2)}
+.gloss{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.gloss div{background:var(--surface-2);border-radius:12px;padding:14px}
+.gloss b{font-family:var(--f-head)}
+.editor{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.editor textarea{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:.88rem;min-height:230px;background:#131A24;color:#D7E0EC;border-color:#2C3847;line-height:1.55;letter-spacing:0}
+.editor iframe{width:100%;min-height:230px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.calc{background:#131A24;border-radius:16px;padding:16px;max-width:320px}
+.calc .disp{background:#0B1017;color:#E8EDF4;font-family:ui-monospace,Menlo,monospace;font-size:1.7rem;padding:10px 14px;border-radius:10px;text-align:right;margin-bottom:10px;min-height:54px;word-break:break-all}
+.calc .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calc .keys button{background:#263244;color:#E8EDF4;border:0;border-radius:10px;padding:14px 0;font-size:1.1rem;font-weight:700}
+.calc .keys button.op{background:#334560}
+.calc .keys button.eq{background:#1E7D46}
+.calc .keys button.ac{background:#A33A3A}
+.tab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.tab-grid div{background:color-mix(in srgb,var(--est) 10%,var(--surface));border:1.5px solid color-mix(in srgb,var(--est) 40%,var(--line));border-radius:10px;padding:10px;text-align:center;font-weight:700}
+.nums{display:flex;flex-wrap:wrap;gap:6px}
+.nums button{width:44px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-weight:700}
+.nums button[aria-pressed="true"]{background:var(--est);color:var(--surface);border-color:var(--est)}
+.silabas{display:flex;flex-wrap:wrap;gap:10px}
+.silabas button{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 18px;font-family:var(--f-head);font-weight:700;font-size:1.2rem}
+.silabas button:disabled{opacity:.35}
+.answer{min-height:52px;padding:12px;border-radius:10px;background:var(--surface-2);font-family:var(--f-head);font-size:1.4rem;font-weight:700;color:var(--est)}
+.story{background:var(--surface-2);border-radius:12px;padding:18px;border-left:4px solid var(--est)}
+.story p + p{margin-top:10px}
+.fill-row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center}
+.canvas-wrap{overflow:hidden;border-radius:12px;border:1.5px solid var(--line);background:#fff}
+canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.swatch{width:34px;height:34px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1.5px var(--line)}
+.swatch[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}
+.breath{width:170px;height:170px;border-radius:50%;margin:10px auto;display:grid;place-items:center;text-align:center;font-family:var(--f-head);font-weight:600;background:color-mix(in srgb,var(--est) 22%,var(--surface));border:3px solid var(--est);transform:scale(.8);transition:transform 4s ease-in-out}
+.breath.in{transform:scale(1.08)}
+.sounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.sounds button{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:14px;display:grid;gap:4px;justify-items:start;text-align:left;font-weight:700}
+.sounds button[aria-pressed="true"]{border-color:var(--est);background:color-mix(in srgb,var(--est) 12%,var(--surface))}
+
+/* Guia */
+.guide-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.guide-tools input{max-width:320px}
+.gcard{--c:var(--guia);text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:18px;display:grid;gap:10px;align-content:start;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.gcard:hover{transform:translateY(-3px);border-color:var(--c)}
+.gcard .top{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.gcard .sigla{font-family:var(--f-head);font-weight:700;font-size:1.05rem;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--surface));border-radius:10px;padding:6px 10px;min-width:54px;text-align:center}
+.gcard h3{font-size:1.08rem}
+.gcard p{color:var(--muted);font-size:.95rem}
+.gcard .more{font-family:var(--f-head);font-weight:600;font-size:.88rem;color:var(--c)}
+.cat-leg{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;color:var(--muted)}
+.detail h4{font-family:var(--f-head);font-size:1rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.detail ul{padding-left:20px;display:grid;gap:6px}
+.detail .box{border-radius:12px;padding:16px;background:var(--surface-2)}
+.detail .box.do{background:color-mix(in srgb,var(--ok) 9%,var(--surface))}
+.detail .box.dont{background:color-mix(in srgb,var(--warn) 9%,var(--surface))}
+.law{font-size:.9rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+
+/* Narrativas */
+.narr-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;margin-bottom:24px}
+.quote-big{font-family:var(--f-head);font-size:clamp(1.25rem,2.6vw,1.6rem);font-weight:500;line-height:1.35;border-left:4px solid var(--narr);padding-left:18px}
+.ncard{--c:var(--narr);text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:20px;display:grid;gap:10px;align-content:start;box-shadow:var(--shadow)}
+.ncard:hover{border-color:var(--c)}
+.ncard h3{font-size:1.15rem}
+.ncard .by{font-size:.88rem;color:var(--muted)}
+.ncard .excerpt{color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ncard .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.flag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--warn);border:1.5px dashed var(--warn);border-radius:8px;padding:2px 8px;justify-self:start}
+.reading{max-width:66ch}
+.reading p + p{margin-top:14px}
+.share-form{display:grid;gap:14px}
+.preview-out{white-space:pre-wrap;background:var(--surface-2);border-radius:10px;padding:14px;font-size:.92rem;max-height:260px;overflow:auto}
+
+/* Cartilhas */
+.dev-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start;border:2px dashed var(--cart);background:color-mix(in srgb,var(--cart) 7%,var(--surface));border-radius:18px;padding:24px}
+.dev-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-head);font-weight:600;font-size:.85rem;color:var(--cart);background:var(--surface);border:1.5px solid var(--cart);border-radius:999px;padding:4px 12px}
+.dev-badge i{width:8px;height:8px;border-radius:50%;background:var(--cart);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+.levels{display:grid;grid-template-columns:1fr;gap:12px}
+.level{border-radius:12px;padding:16px;background:var(--surface);border:1px solid var(--line);display:grid;gap:6px}
+.level b{font-family:var(--f-head)}
+.level .lv{font-size:.8rem;font-weight:700;color:var(--cart)}
+.steps{list-style:none;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;counter-increment:s}
+.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-head);font-weight:700;background:var(--surface-2);color:var(--cart)}
+.matrix-wrap{overflow-x:auto}
+table.matrix{border-collapse:collapse;min-width:620px;width:100%;font-size:.92rem}
+table.matrix th,table.matrix td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+table.matrix th{background:var(--surface-2);font-family:var(--f-head);font-weight:600}
+table.matrix td.soon{color:var(--muted);font-style:italic}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(8,12,18,.6);display:grid;place-items:center;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+.modal-card{background:var(--surface);color:var(--ink);width:min(820px,100%);max-height:90vh;overflow:auto;border-radius:18px;border:1px solid var(--line);padding:24px;display:grid;gap:18px}
+.modal-head{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:70;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;max-width:min(560px,calc(100% - 32px));box-shadow:var(--shadow)}
+
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted);display:grid;gap:4px}
+
+@media (max-width:760px){
+  .hero,.narr-hero{grid-template-columns:1fr}
+  .editor{grid-template-columns:1fr}
+  .dev-card{grid-template-columns:1fr}
+  .fill-row{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 46 46" aria-hidden="true">
+        <rect width="46" height="46" rx="12" fill="var(--ink)"/>
+        <circle cx="18" cy="20" r="9" fill="none" stroke="#7FB2F0" stroke-width="3"/>
+        <circle cx="28" cy="20" r="9" fill="none" stroke="#F0A1C2" stroke-width="3"/>
+        <circle cx="23" cy="28" r="9" fill="none" stroke="#6FD1BF" stroke-width="3"/>
+      </svg>
+      <div>
+        <div class="brand-name">Aprender é Incrível</div>
+        <div class="brand-sub">Inclusão escolar · Escola Estadual das Moreninhas · Campo Grande/MS</div>
+      </div>
+    </div>
+    <div class="a11y" role="toolbar" aria-label="Acessibilidade">
+      <button id="a-contraste" aria-pressed="false" title="Alto contraste">◐ Contraste</button>
+      <button id="a-menos" title="Diminuir texto" aria-label="Diminuir texto">A−</button>
+      <button id="a-mais" title="Aumentar texto" aria-label="Aumentar texto">A+</button>
+      <button id="a-leitura" aria-pressed="false" title="Espaçamento maior entre letras e linhas">Leitura facilitada</button>
+      <button id="a-ouvir" aria-pressed="false" title="Ouvir o conteúdo desta seção">🔊 Ouvir</button>
+    </div>
+  </header>
+
+  <nav class="main" aria-label="Seções do site">
+    <div class="navlist">
+      <button data-go="inicio" aria-current="page">Início</button>
+      <button data-go="estudante" style="--c:var(--est)">Espaço do Estudante</button>
+      <button data-go="guia" style="--c:var(--guia)">Guia de Inclusão</button>
+      <button data-go="narrativas" style="--c:var(--narr)">Narrativas de Mães Atípicas</button>
+      <button data-go="cartilhas" style="--c:var(--cart)">Cartilhas</button>
+      <button data-go="sobre">Sobre</button>
+    </div>
+  </nav>
+
+  <main id="conteudo">
+  <!-- ============ INÍCIO ============ -->
+  <section data-page="inicio">
+    <div class="hero">
+      <div class="stack">
+        <p class="eyebrow">Programa de inclusão e acessibilidade</p>
+        <h1>Cada estudante aprende do seu jeito. <em>A escola aprende junto.</em></h1>
+        <p class="lead">Um espaço para estudantes com necessidades específicas aprenderem no seu ritmo, para professores encontrarem orientações práticas e para famílias atípicas serem ouvidas.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn primary" data-go="estudante">Começar atividades</button>
+          <button class="btn" data-go="guia">Ver o Guia de Inclusão</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 400 260">
+          <rect x="0" y="0" width="400" height="260" rx="16" fill="var(--surface-2)"/>
+          <g font-family="Lexend, sans-serif" font-size="13" font-weight="600">
+            <rect x="24" y="28" width="164" height="92" rx="14" fill="var(--surface)" stroke="var(--est)" stroke-width="2"/>
+            <circle cx="52" cy="58" r="14" fill="var(--est)" opacity=".18"/><path d="M45 58h14M52 51v14" stroke="var(--est)" stroke-width="3" stroke-linecap="round"/>
+            <text x="76" y="63" fill="var(--ink)">Atividades</text>
+            <rect x="40" y="86" width="132" height="8" rx="4" fill="var(--surface-2)"/><rect x="40" y="86" width="88" height="8" rx="4" fill="var(--est)"/>
+            <rect x="212" y="28" width="164" height="92" rx="14" fill="var(--surface)" stroke="var(--guia)" stroke-width="2"/>
+            <text x="232" y="62" fill="var(--guia)" font-size="18" font-weight="700">TEA · TDAH</text>
+            <text x="232" y="90" fill="var(--muted)" font-size="12" font-weight="500">definições e dicas</text>
+            <rect x="24" y="140" width="164" height="92" rx="14" fill="var(--surface)" stroke="var(--narr)" stroke-width="2"/>
+            <text x="44" y="176" fill="var(--narr)" font-size="30">“</text>
+            <rect x="64" y="166" width="104" height="7" rx="3.5" fill="var(--surface-2)"/><rect x="44" y="184" width="124" height="7" rx="3.5" fill="var(--surface-2)"/><rect x="44" y="202" width="84" height="7" rx="3.5" fill="var(--surface-2)"/>
+            <rect x="212" y="140" width="164" height="92" rx="14" fill="var(--surface)" stroke="var(--cart)" stroke-width="2" stroke-dasharray="6 5"/>
+            <text x="232" y="176" fill="var(--cart)">Cartilhas</text>
+            <text x="232" y="200" fill="var(--muted)" font-size="12" font-weight="500">em desenvolvimento</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="areas">
+      <button class="area" data-go="estudante" style="--c:var(--est)">
+        <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M7 9.5V15c0 1.5 2.5 3 5 3s5-1.5 5-3V9.5"/></svg></span>
+        <h3>Espaço do Estudante</h3>
+        <p>Emoções, programação web, matemática, leitura, desenho e momentos de calma, com leitura em voz alta.</p>
+        <span class="go">Acessar atividades →</span>
+      </button>
+      <button class="area" data-go="guia" style="--c:var(--guia)">
+        <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+        <h3>Guia de Inclusão</h3>
+        <p>Cards com definição, sinais em sala e estratégias para 12 perfis de estudantes da educação especial.</p>
+        <span class="go">Abrir o guia →</span>
+      </button>
+      <button class="area" data-go="narrativas" style="--c:var(--narr)">
+        <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg></span>
+        <h3>Narrativas de Mães Atípicas</h3>
+        <p>Histórias reais de mães sobre diagnóstico, escola, rotina e conquistas. Envie a sua.</p>
+        <span class="go">Ler histórias →</span>
+      </button>
+      <button class="area" data-go="cartilhas" style="--c:var(--cart)">
+        <span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2V5z"/><path d="M8 3v18"/></svg></span>
+        <h3>Cartilhas de Atividades</h3>
+        <p>Atividades adaptadas por perfil e nível, construídas com os professores da escola. Em desenvolvimento.</p>
+        <span class="go">Ver o projeto →</span>
+      </button>
+    </div>
+
+    <div class="principles">
+      <div class="principle"><b>Anônimo e seguro</b><span class="muted">As atividades não pedem dados pessoais e nada do que o estudante digita sai do aparelho.</span></div>
+      <div class="principle"><b>Desenho Universal</b><span class="muted">Várias formas de acessar o conteúdo: texto, áudio, imagem, cor e ritmo próprio.</span></div>
+      <div class="principle"><b>Parceria</b><span class="muted">Estudantes, famílias, professores e AEE constroem juntos o percurso de cada um.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ ESTUDANTE ============ -->
+  <section data-page="estudante" hidden>
+    <div class="section-head">
+      <div class="stack">
+        <p class="eyebrow" style="color:var(--est)">Espaço do Estudante</p>
+        <h2>Aprenda no seu tempo, do seu jeito</h2>
+        <p class="lead">Escolha um tema. Você pode ouvir o texto, aumentar a letra e fazer uma pausa quando quiser.</p>
+      </div>
+      <div class="progress" aria-live="polite"><span id="prog-txt">0 atividades hoje</span><span class="bar"><i id="prog-bar"></i></span></div>
+    </div>
+    <div class="subnav" role="group" aria-label="Temas">
+      <button data-sub="emocoes" aria-pressed="true">😊 Emoções</button>
+      <button data-sub="web" aria-pressed="false">💻 Criar para a web</button>
+      <button data-sub="mat" aria-pressed="false">🔢 Matemática</button>
+      <button data-sub="port" aria-pressed="false">📖 Leitura e escrita</button>
+      <button data-sub="desenho" aria-pressed="false">🎨 Desenho</button>
+      <button data-sub="calma" aria-pressed="false">🌿 Calma</button>
+    </div>
+
+    <!-- Emoções -->
+    <div data-subpage="emocoes">
+      <div class="panel act">
+        <h3><span class="n">1</span> Como você está agora?</h3>
+        <div class="emo-grid" id="emo-grid"></div>
+        <div class="feedback" id="emo-fb" hidden></div>
+      </div>
+      <div class="panel act">
+        <h3><span class="n">2</span> Termômetro das emoções</h3>
+        <p class="muted">Quanto esse sentimento está forte? 1 é bem pouco, 10 é muito.</p>
+        <div class="scale10" id="scale10" role="radiogroup" aria-label="Intensidade de 1 a 10"></div>
+        <div class="feedback" id="scale-fb" hidden></div>
+      </div>
+      <div class="panel act">
+        <h3><span class="n">3</span> Quiz: reconhecendo emoções</h3>
+        <div class="quiz" data-quiz='{"q":"Quando alguém sorri com os olhos brilhando, provavelmente está sentindo…","opts":["😢 Tristeza","😄 Alegria","😠 Raiva","😴 Sono"],"ok":1}'></div>
+      </div>
+    </div>
+
+    <!-- Web -->
+    <div data-subpage="web" hidden>
+      <div class="panel act">
+        <h3><span class="n">1</span> As três linguagens da web</h3>
+        <div class="gloss">
+          <div><b>HTML</b><p>É a <strong>estrutura</strong>, como as paredes de uma casa: textos, imagens e botões.</p></div>
+          <div><b>CSS</b><p>É a <strong>decoração</strong>: cores, tamanhos e posições.</p></div>
+          <div><b>JavaScript</b><p>É a <strong>eletricidade</strong>: faz os botões funcionarem e cria interações.</p></div>
+        </div>
+      </div>
+      <div class="panel act">
+        <h3><span class="n">2</span> Escrevendo HTML</h3>
+        <p class="muted">Tags ficam entre &lt; e &gt; e quase sempre abrem e fecham: &lt;p&gt;texto&lt;/p&gt;. Edite à esquerda e clique em Executar.</p>
+        <div class="editor"><textarea id="ed1" spellcheck="false" aria-label="Código HTML"></textarea><iframe id="pv1" title="Resultado do HTML" sandbox="allow-scripts"></iframe></div>
+        <div><button class="btn primary" data-run="1">▶ Executar</button></div>
+      </div>
+      <div class="panel act">
+        <h3><span class="n">3</span> Colorindo com CSS</h3>
+        <div class="editor"><textarea id="ed2" spellcheck="false" aria-label="Código HTML e CSS"></textarea><iframe id="pv2" title="Resultado do CSS" sandbox="allow-scripts"></iframe></div>
+        <div><button class="btn primary" data-run="2">▶ Executar</button></div>
+      </div>
+      <div class="panel act">
+        <h3><span class="n">4</span> Um botão com JavaScript</h3>
+        <div class="editor"><textarea id="ed3" spellcheck="false" aria-label="Código com JavaScript"></textarea><iframe id="pv3" title="Resultado do JavaScript" sandbox="allow-scripts"></iframe></div>
+        <div><button class="btn primary" data-run="3">▶ Executar</button></div>
+      </div>
+      <div class="panel act">
+        <h3><span class="n">5</span> Quiz</h3>
+        <div class="quiz" data-quiz='{"q":"Qual linguagem deixa um site colorido e bonito?","opts":["HTML","CSS","JavaScript"],"ok":1}'></div>
+      </div>
+    </div>
+
+    <!-- Matemática -->
+    <div data-subpage="mat" hidden>
+      <div class="grid g2">
+        <div class="panel act">
+          <h3><span class="n">1</span> Calculadora</h3>
+          <div class="calc">
+            <div class="disp" id="calc-disp" aria-live="polite">0</div>
+            <div class="keys" id="calc-keys"></div>
+          </div>
+        </div>
+        <div class="panel act">
+          <h3><span class="n">2</span> Desafio</h3>
+          <div class="quiz" id="mat-quiz"></div>
+          <div><button class="btn" id="mat-new">Nova conta</button></div>
+        </div>
+      </div>
+      <div class="panel act" style="margin-top:16px">
+        <h3><span class="n">3</span> Tabuada visual</h3>
+        <div class="nums" id="tab-nums" role="group" aria-label="Escolha um número"></div>
+        <div class="tab-grid" id="tab-out"></div>
+      </div>
+    </div>
+
+    <!-- Português -->
+    <div data-subpage="port" hidden>
+      <div class="panel act">
+        <h3><span class="n">1</span> Monte a palavra</h3>
+        <p>Toque nas sílabas na ordem certa para formar: <strong id="pal-alvo" style="color:var(--est);font-family:var(--f-head);font-size:1.2rem"></strong></p>
+        <div class="silabas" id="silabas"></div>
+        <div class="answer" id="pal-resp" aria-live="polite"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="pal-check">Verificar</button><button class="btn" id="pal-clear">Limpar</button><button class="btn" id="pal-new">Nova palavra</button></div>
+        <div class="feedback" id="pal-fb" hidden></div>
+      </div>
+      <div class="panel act">
+        <h3><span class="n">2</span> Leitura com compreensão</h3>
+        <div class="story">
+          <p><strong>O mar e o menino</strong></p>
+          <p>João tinha 15 anos e morava perto do mar. Todos os dias, antes da escola, ele ia até a praia observar as ondas. Ele não sabia nadar, mas amava o barulho das ondas. Era como uma música para ele.</p>
+          <p>Um dia, encontrou uma garrafa com um bilhete: “Quem encontrar isso, plante uma árvore.” João contou para os amigos e, juntos, plantaram uma mangueira no pátio da escola.</p>
+          <p>Três anos depois, a mangueira já dava sombra para todos na hora do recreio.</p>
+        </div>
+        <button class="btn small" id="ler-historia" style="justify-self:start">🔊 Ouvir a história</button>
+        <div class="quiz" data-quiz='{"q":"O que João fazia antes de ir para a escola?","opts":["Nadava no mar","Observava as ondas","Plantava árvores"],"ok":1}'></div>
+      </div>
+      <div class="panel act">
+        <h3><span class="n">3</span> Escreva sobre você</h3>
+        <div class="fill-row"><label for="w1">Meu nome é</label><input type="text" id="w1" placeholder="seu nome ou apelido"></div>
+        <div class="fill-row"><label for="w2">Gosto de</label><input type="text" id="w2" placeholder="o que você gosta"></div>
+        <div class="fill-row"><label for="w3">Sou bom(boa) em</label><input type="text" id="w3" placeholder="algo que você faz bem"></div>
+        <div class="fill-row"><label for="w4">Meu sonho é</label><input type="text" id="w4" placeholder="seu sonho"></div>
+        <div><button class="btn primary" id="ler-escrita">🔊 Ouvir o que escrevi</button></div>
+        <p class="muted" style="font-size:.88rem">O que você escreve fica só neste aparelho.</p>
+      </div>
+    </div>
+
+    <!-- Desenho -->
+    <div data-subpage="desenho" hidden>
+      <div class="panel act">
+        <h3><span class="n">1</span> Tela de desenho</h3>
+        <div class="tools">
+          <button class="btn small" id="t-caneta" aria-pressed="true">✏️ Caneta</button>
+          <button class="btn small" id="t-borracha" aria-pressed="false">Borracha</button>
+          <label for="t-size" style="font-weight:700;font-size:.9rem">Tamanho</label><input type="range" id="t-size" min="2" max="40" value="6" style="width:110px;accent-color:var(--est)">
+          <button class="btn small" id="t-clear">Apagar tudo</button>
+          <button class="btn small" id="t-save" hidden>Salvar imagem</button>
+        </div>
+        <div class="tools" id="swatches" role="group" aria-label="Cores"></div>
+        <div class="canvas-wrap"><canvas id="tela" width="900" height="500" aria-label="Tela de desenho"></canvas></div>
+        <div class="feedback" id="clear-confirm" hidden>Apagar o desenho? Não dá para desfazer. <button class="btn small" id="clear-yes">Sim, apagar</button> <button class="btn small" id="clear-no">Cancelar</button></div>
+      </div>
+      <div class="panel act">
+        <h3><span class="n">2</span> Modelos para colorir</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" data-tpl="sol">☀️ Sol</button>
+          <button class="btn" data-tpl="arvore">🌳 Árvore</button>
+          <button class="btn" data-tpl="casa">🏠 Casa</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Calma -->
+    <div data-subpage="calma" hidden>
+      <div class="grid g2">
+        <div class="panel act" style="text-align:center">
+          <h3 style="justify-content:center">Respiração guiada</h3>
+          <div class="breath" id="breath">Toque em começar</div>
+          <p id="breath-count" style="font-family:var(--f-head);font-size:1.6rem;font-weight:700;color:var(--est);min-height:2.2rem"></p>
+          <div><button class="btn primary" id="breath-btn">Começar</button></div>
+        </div>
+        <div class="panel act">
+          <h3>Sons para relaxar</h3>
+          <p class="muted">Toque para ouvir por até 1 minuto. Toque de novo para parar.</p>
+          <div class="sounds" id="sounds">
+            <button data-som="chuva" aria-pressed="false"><span style="font-size:1.6rem">🌧️</span>Chuva<small class="muted">som suave e contínuo</small></button>
+            <button data-som="mar" aria-pressed="false"><span style="font-size:1.6rem">🌊</span>Mar<small class="muted">ondas lentas</small></button>
+            <button data-som="vento" aria-pressed="false"><span style="font-size:1.6rem">🍃</span>Vento<small class="muted">brisa nas árvores</small></button>
+          </div>
+        </div>
+      </div>
+      <div class="panel act" style="margin-top:16px">
+        <h3>Diário de gratidão</h3>
+        <p class="muted">Escreva 3 coisas boas de hoje. Fica só neste aparelho.</p>
+        <input type="text" id="g1" aria-label="Gratidão 1" placeholder="Hoje foi bom porque…">
+        <input type="text" id="g2" aria-label="Gratidão 2" placeholder="Algo que aprendi…">
+        <input type="text" id="g3" aria-label="Gratidão 3" placeholder="Alguém que me ajudou…">
+        <div><button class="btn primary" id="g-save">Guardar</button></div>
+        <div class="feedback" id="g-fb" hidden>Que bom! Lembrar das coisas boas ajuda a cabeça a descansar.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GUIA ============ -->
+  <section data-page="guia" hidden>
+    <div class="section-head">
+      <div class="stack">
+        <p class="eyebrow" style="color:var(--guia)">Guia de Inclusão para professores e famílias</p>
+        <h2>Conhecer para incluir</h2>
+        <p class="lead">Definições em linguagem simples, sinais que podem aparecer em sala e estratégias práticas. Cada estudante é único: use os cards como ponto de partida para conversar com a família e com o AEE.</p>
+      </div>
+    </div>
+    <div class="notice" style="--c:var(--guia);margin-bottom:18px"><strong>Importante:</strong> este guia é informativo e não serve para diagnosticar. O diagnóstico é feito por profissionais de saúde. Na escola, o atendimento não depende de laudo: a necessidade pedagógica já justifica o apoio (Nota Técnica MEC/SECADI/DPEE nº 04/2014).</div>
+    <div class="guide-tools">
+      <input type="search" id="g-busca" placeholder="Buscar: autismo, leitura, Libras…" aria-label="Buscar no guia">
+      <div class="chips" id="g-cats" role="group" aria-label="Filtrar por categoria"></div>
+    </div>
+    <div class="grid g3" id="g-cards"></div>
+
+    <div class="grid g2" style="margin-top:28px">
+      <div class="panel stack">
+        <p class="eyebrow">Na prática</p>
+        <h3>Estratégias que ajudam quase todo mundo</h3>
+        <ul style="padding-left:20px;display:grid;gap:6px">
+          <li>Rotina visível: agenda da aula no quadro, com início, meio e fim.</li>
+          <li>Instruções curtas, uma de cada vez, faladas e escritas.</li>
+          <li>Mais de um jeito de mostrar o que aprendeu: oral, escrito, desenho, projeto.</li>
+          <li>Avisar antes de mudanças e combinar sinais para pausa.</li>
+          <li>Elogiar o esforço e o progresso, não só o resultado.</li>
+        </ul>
+      </div>
+      <div class="panel stack">
+        <p class="eyebrow">Palavras-chave</p>
+        <h3>Termos que aparecem na escola</h3>
+        <ul style="padding-left:20px;display:grid;gap:6px">
+          <li><strong>AEE:</strong> Atendimento Educacional Especializado, geralmente na sala de recursos, no contraturno. Complementa a sala comum, não substitui.</li>
+          <li><strong>PEI:</strong> Plano Educacional Individualizado, com objetivos, adaptações e responsáveis para cada estudante.</li>
+          <li><strong>DUA:</strong> Desenho Universal para a Aprendizagem, planejar a aula com várias formas de acesso desde o início.</li>
+          <li><strong>Tecnologia assistiva:</strong> recursos que ampliam a autonomia, como leitor de tela, prancha de comunicação e engrossador de lápis.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NARRATIVAS ============ -->
+  <section data-page="narrativas" hidden>
+    <div class="narr-hero">
+      <div class="stack">
+        <p class="eyebrow" style="color:var(--narr)">Narrativas de Mães Atípicas</p>
+        <h2>Histórias que ensinam a escola a escutar</h2>
+        <p class="lead">Mães de estudantes com deficiência, autismo, TDAH e outras condições contam, com as próprias palavras, o que viveram: o diagnóstico, a busca por direitos, as conquistas e o que esperam da escola.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn primary" id="n-share-open" style="background:var(--narr);border-color:var(--narr)">Compartilhar minha história</button>
+          <button class="btn" id="n-admin" hidden>Gerenciar narrativas</button>
+        </div>
+      </div>
+      <div class="panel"><p class="quote-big">Ser mãe atípica é aprender uma língua nova todos os dias. Quando a escola aprende essa língua com a gente, nossos filhos florescem.</p><p class="muted" style="margin-top:12px;font-size:.9rem">Frase de abertura do projeto</p></div>
+    </div>
+    <div class="chips" id="n-tags" role="group" aria-label="Filtrar por tema" style="margin-bottom:16px"></div>
+    <div class="grid g3" id="n-list"></div>
+    <p class="muted" id="n-empty" hidden>Nenhuma história com esse tema ainda.</p>
+  </section>
+
+  <!-- ============ CARTILHAS ============ -->
+  <section data-page="cartilhas" hidden>
+    <div class="section-head">
+      <div class="stack">
+        <p class="eyebrow" style="color:var(--cart)">Cartilhas de Atividades Adaptadas</p>
+        <h2>Atividades para cada perfil e cada nível</h2>
+        <p class="lead">Cartilhas com atividades escolares adaptadas para diferentes perfis de estudantes e níveis de apoio, criadas em parceria com os professores da escola e a equipe do AEE.</p>
+      </div>
+    </div>
+    <div class="dev-card">
+      <svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><rect x="8" y="10" width="44" height="54" rx="6" fill="none" stroke="var(--cart)" stroke-width="3"/><path d="M18 24h24M18 33h24M18 42h14" stroke="var(--cart)" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="52" r="14" fill="var(--surface)" stroke="var(--cart)" stroke-width="3"/><path d="M52 45v8l5 3" stroke="var(--cart)" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+      <div class="stack">
+        <span class="dev-badge"><i></i>Em desenvolvimento</span>
+        <h3 style="font-size:1.35rem">As cartilhas estão sendo construídas com os professores</h3>
+        <p>Estamos reunindo as atividades que já funcionam em sala, organizando por perfil de estudante, nível de apoio e componente curricular. Em breve, cada cartilha poderá ser consultada e impressa por aqui.</p>
+        <p class="muted"><strong>Professor(a), quer contribuir?</strong> Procure a coordenação pedagógica ou a equipe do AEE com uma atividade que deu certo na sua turma, mesmo que simples.</p>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:22px">
+      <div class="panel stack">
+        <p class="eyebrow">Como vai funcionar</p>
+        <h3>Três níveis de adaptação</h3>
+        <div class="levels">
+          <div class="level"><span class="lv">NÍVEL 1</span><b>Ajustes de acesso</b><span class="muted">Mesmo conteúdo e objetivo da turma, com letra ampliada, mais tempo, leitura em voz alta, menos itens por página.</span></div>
+          <div class="level"><span class="lv">NÍVEL 2</span><b>Atividade adaptada</b><span class="muted">Mesmo tema, com passos menores, apoio visual, exemplos resolvidos e questões de múltipla escolha.</span></div>
+          <div class="level"><span class="lv">NÍVEL 3</span><b>Atividade diferenciada</b><span class="muted">Objetivos definidos no PEI, com materiais concretos, comunicação alternativa e foco em autonomia.</span></div>
+        </div>
+      </div>
+      <div class="panel stack">
+        <p class="eyebrow">Etapas do projeto</p>
+        <h3>Do planejamento à publicação</h3>
+        <ol class="steps">
+          <li><div><b>Escuta dos professores</b><p class="muted">Levantamento das atividades e das dificuldades mais comuns em sala.</p></div></li>
+          <li><div><b>Elaboração dos modelos</b><p class="muted">Cada atividade ganha versões nos três níveis, revisadas pelo AEE.</p></div></li>
+          <li><div><b>Teste em sala e escuta das famílias</b><p class="muted">Aplicação com as turmas e ajustes a partir do retorno.</p></div></li>
+          <li><div><b>Publicação aqui no site</b><p class="muted">Cartilhas para consulta, impressão e uso por toda a escola.</p></div></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="panel stack" style="margin-top:16px">
+      <p class="eyebrow">Mapa das cartilhas planejadas</p>
+      <h3>Perfis e componentes previstos</h3>
+      <div class="matrix-wrap">
+        <table class="matrix">
+          <thead><tr><th>Perfil</th><th>Língua Portuguesa</th><th>Matemática</th><th>Ciências</th><th>Informática</th></tr></thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size:.9rem">Todas as células estão em elaboração. A lista de perfis e componentes pode mudar a partir da escuta dos professores.</p>
+    </div>
+  </section>
+
+  <!-- ============ SOBRE ============ -->
+  <section data-page="sobre" hidden>
+    <div class="section-head"><div class="stack"><p class="eyebrow">Sobre o projeto</p><h2>Tecnologia a serviço da inclusão</h2></div></div>
+    <div class="grid g2">
+      <div class="panel stack">
+        <h3>Objetivo</h3>
+        <p>Oferecer à comunidade escolar um ponto de encontro para a inclusão: atividades acessíveis para os estudantes, orientação para professores e escuta das famílias atípicas.</p>
+        <h3>Privacidade</h3>
+        <ul style="padding-left:20px;display:grid;gap:6px">
+          <li>As atividades do Espaço do Estudante não coletam nem enviam dados.</li>
+          <li>As narrativas só são publicadas com autorização da autora e revisão da equipe.</li>
+          <li>O guia é informativo e não substitui avaliação de profissionais de saúde.</li>
+        </ul>
+      </div>
+      <div class="panel stack">
+        <h3>Base legal</h3>
+        <ul style="padding-left:20px;display:grid;gap:6px">
+          <li>Lei Brasileira de Inclusão (Lei nº 13.146/2015)</li>
+          <li>Política Nacional de Educação Especial na Perspectiva da Educação Inclusiva (MEC, 2008)</li>
+          <li>Lei nº 12.764/2012, direitos da pessoa com transtorno do espectro autista</li>
+          <li>Lei nº 14.254/2021, acompanhamento de estudantes com dislexia, TDAH ou outro transtorno de aprendizagem</li>
+          <li>Lei nº 10.436/2002 e Decreto nº 5.626/2005, Libras</li>
+          <li>Lei nº 14.191/2021, educação bilíngue de surdos</li>
+        </ul>
+        <h3>Alinhamento à BNCC</h3>
+        <p class="muted">Cultura digital, competências socioemocionais, projeto de vida, empatia e cooperação.</p>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <p>Aprender é Incrível · Escola Estadual das Moreninhas · Campo Grande/MS · 2026</p>
+    <p>Conteúdo educativo. Não substitui acompanhamento de profissionais de saúde.</p>
+  </footer>
+</div>
+
+<div class="modal" id="modal" hidden><div class="modal-card" id="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const el = (tag, attrs, ...kids) => {
+  const n = document.createElement(tag);
+  if (attrs) for (const [k,v] of Object.entries(attrs)) {
+    if (v==null || v===false) continue;
+    if (k==="class") n.className=v; else if (k==="style") n.style.cssText=v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (k==="text") n.textContent=v; else if (k==="html") n.innerHTML=v; else n.setAttribute(k, v===true?"":v);
+  }
+  for (const k of kids.flat()) if (k!=null && k!==false) n.append(k.nodeType?k:document.createTextNode(String(k)));
+  return n;
+};
+let toastT;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.hidden=false; clearTimeout(toastT); toastT=setTimeout(()=>t.hidden=true,4500); }
+const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v);}catch(_){return d;} }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(_){} } };
+
+/* ================= Navegação ================= */
+const PAGES = ["inicio","estudante","guia","narrativas","cartilhas","sobre"];
+function go(p){
+  if (!PAGES.includes(p)) p="inicio";
+  $$("[data-page]").forEach(s=>s.hidden = s.dataset.page!==p);
+  $$(".navlist button").forEach(b=>{ if(b.dataset.go===p) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  try{ history.replaceState(null,"","#"+p); }catch(_){}
+  pararFala();
+  window.scrollTo({top:0});
+}
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(b){ go(b.dataset.go); } });
+
+/* ================= Acessibilidade ================= */
+let fs = store.get("fs",17);
+const aplicarFs = ()=>document.documentElement.style.setProperty("--fs", fs+"px");
+aplicarFs();
+$("#a-mais").onclick=()=>{ fs=Math.min(24,fs+1); aplicarFs(); store.set("fs",fs); };
+$("#a-menos").onclick=()=>{ fs=Math.max(14,fs-1); aplicarFs(); store.set("fs",fs); };
+function toggleClass(btn, cls, key){
+  const on = !document.body.classList.contains(cls);
+  document.body.classList.toggle(cls,on); btn.setAttribute("aria-pressed",String(on)); store.set(key,on);
+}
+$("#a-contraste").onclick=e=>toggleClass(e.currentTarget,"contraste","hc");
+$("#a-leitura").onclick=e=>toggleClass(e.currentTarget,"leitura","lf");
+if (store.get("hc",false)){ document.body.classList.add("contraste"); $("#a-contraste").setAttribute("aria-pressed","true"); }
+if (store.get("lf",false)){ document.body.classList.add("leitura"); $("#a-leitura").setAttribute("aria-pressed","true"); }
+
+const temVoz = "speechSynthesis" in window;
+function falar(texto){
+  if (!temVoz){ toast("Este navegador não tem leitura em voz alta."); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(texto); u.lang="pt-BR"; u.rate=.95;
+  u.onend = ()=>$("#a-ouvir").setAttribute("aria-pressed","false");
+  speechSynthesis.speak(u);
+}
+function pararFala(){ if(temVoz) speechSynthesis.cancel(); $("#a-ouvir").setAttribute("aria-pressed","false"); }
+$("#a-ouvir").onclick=e=>{
+  if (e.currentTarget.getAttribute("aria-pressed")==="true"){ pararFala(); return; }
+  const modal = !$("#modal").hidden ? $("#modal-card") : null;
+  const sec = modal || $$("[data-page]").find(s=>!s.hidden);
+  let alvo = sec;
+  if (!modal && sec.dataset.page==="estudante") alvo = $$("[data-subpage]").find(s=>!s.hidden) || sec;
+  const txt = (alvo.innerText||"").replace(/\s+/g," ").slice(0,2500);
+  e.currentTarget.setAttribute("aria-pressed","true"); falar(txt);
+};
+
+/* ================= Estudante ================= */
+let feitas = 0;
+function contar(){ feitas++; $("#prog-txt").textContent = `${feitas} atividade${feitas===1?"":"s"} hoje`; $("#prog-bar").style.width = Math.min(100,feitas*10)+"%"; }
+$$(".subnav button").forEach(b=>b.onclick=()=>{
+  $$(".subnav button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  $$("[data-subpage]").forEach(s=>s.hidden = s.dataset.subpage!==b.dataset.sub);
+  pararFala(); pararSom();
+});
+
+/* Quiz genérico */
+function montarQuiz(host, cfg){
+  host.replaceChildren();
+  host.append(el("p",{class:"q",text:cfg.q}));
+  const fb = el("div",{class:"feedback",hidden:true,"aria-live":"polite"});
+  const opts = cfg.opts.map((o,i)=>el("button",{class:"opt",type:"button",onclick:()=>{
+    opts.forEach(x=>x.disabled=true);
+    if (i===cfg.ok){ opts[i].classList.add("certa"); fb.textContent="Isso mesmo! Muito bem."; }
+    else { opts[i].classList.add("errada"); opts[cfg.ok].classList.add("certa"); fb.textContent="Quase! A resposta certa está marcada em verde."; }
+    fb.hidden=false; contar();
+  }}, String(o)));
+  host.append(...opts, fb);
+}
+$$("[data-quiz]").forEach(h=>montarQuiz(h, JSON.parse(h.dataset.quiz)));
+
+/* Emoções */
+const EMOS = [["😄","Feliz","Que ótimo! Aproveite esse sentimento."],["😢","Triste","Tudo bem ficar triste. Se quiser, converse com alguém de confiança."],["🤩","Animado(a)","Que energia boa! Vamos usar para aprender."],["😠","Com raiva","Raiva é normal. Tente respirar devagar três vezes antes de agir."],["😰","Ansioso(a)","Vá devagar. Uma coisa de cada vez."],["😌","Calmo(a)","Que paz. Ótimo momento para aprender."],["😴","Cansado(a)","Tudo bem descansar. Comece por uma atividade leve."],["🥹","Orgulhoso(a)","Você tem motivos para se orgulhar!"]];
+const emoGrid = $("#emo-grid");
+EMOS.forEach(([ic,nm,msg])=>emoGrid.append(el("button",{class:"emo",type:"button","aria-pressed":"false",onclick:e=>{
+  $$(".emo").forEach(x=>x.setAttribute("aria-pressed",String(x===e.currentTarget)));
+  const fb=$("#emo-fb"); fb.textContent=`Você está ${nm.toLowerCase()}. ${msg}`; fb.hidden=false; contar();
+}}, el("span",{text:ic}), nm)));
+const CORES10 = ["#2E7D32","#43A047","#7CB342","#C0CA33","#F9A825","#FB8C00","#F4511E","#E53935","#C62828","#8E24AA"];
+const MSG10 = {1:"Bem pouquinho.",2:"Pouco.",3:"Um pouco.",4:"Mais ou menos.",5:"Médio.",6:"Bastante.",7:"Muito.",8:"Muito forte.",9:"Quase no limite. Que tal respirar comigo na aba Calma?",10:"Está muito forte. Vamos respirar juntos na aba Calma e conversar com um adulto de confiança."};
+for (let i=1;i<=10;i++) $("#scale10").append(el("button",{type:"button",role:"radio","aria-checked":"false","aria-pressed":"false","aria-label":`Nível ${i}`,style:`background:${CORES10[i-1]}`,text:String(i),onclick:e=>{
+  $$("#scale10 button").forEach(x=>{const on=x===e.currentTarget; x.setAttribute("aria-pressed",String(on)); x.setAttribute("aria-checked",String(on));});
+  const fb=$("#scale-fb"); fb.textContent=`Nível ${i}: ${MSG10[i]}`; fb.hidden=false; contar();
+}}));
+
+/* Web editors */
+const CODES = {
+1:`<h1>Olá, meu nome é...</h1>
+<p>Eu gosto de:</p>
+<ul>
+  <li>🎮 Jogos</li>
+  <li>🎵 Música</li>
+  <li>📚 Aprender</li>
+</ul>`,
+2:`<style>
+  body { background: #e8f4ff; font-family: Arial; text-align: center; padding: 20px; }
+  h1 { color: #1d5fa8; font-size: 28px; }
+  p  { color: #333; font-size: 18px; }
+</style>
+
+<h1>Meu site colorido!</h1>
+<p>Posso mudar as cores como eu quiser.</p>`,
+3:`<style>
+  body { font-family: Arial; text-align: center; padding: 20px; }
+  button { padding: 14px 28px; font-size: 18px; background: #16806f;
+           color: white; border: none; border-radius: 12px; cursor: pointer; }
+  #mensagem { font-size: 22px; margin-top: 20px; }
+</style>
+
+<button onclick="mostrar()">Clique aqui!</button>
+<div id="mensagem"></div>
+
+<script>
+function mostrar() {
+  document.getElementById('mensagem').textContent =
+    'Parabéns! Você criou seu primeiro botão!';
+}
+<\/script>`};
+[1,2,3].forEach(i=>{ $("#ed"+i).value = CODES[i]; });
+$$("[data-run]").forEach(b=>b.onclick=()=>{ const i=b.dataset.run; $("#pv"+i).srcdoc = $("#ed"+i).value; contar(); });
+
+/* Calculadora (sem eval) */
+let expr = "0", nova = true;
+function calcular(s){
+  const toks = s.match(/\d+(\.\d+)?|[+\-*/]/g) || [];
+  const out=[], ops=[], pr={"+":1,"-":1,"*":2,"/":2};
+  let prevOp = true;
+  for (const t of toks){
+    if (/\d/.test(t)){ out.push(parseFloat(t)); prevOp=false; }
+    else { if (prevOp && t==="-"){ out.push(0); } while(ops.length && pr[ops[ops.length-1]]>=pr[t]) out.push(ops.pop()); ops.push(t); prevOp=true; }
+  }
+  while(ops.length) out.push(ops.pop());
+  const st=[];
+  for (const t of out){ if(typeof t==="number") st.push(t); else { const b=st.pop(), a=st.pop(); if(a==null||b==null) throw 0; st.push(t==="+"?a+b:t==="-"?a-b:t==="*"?a*b:a/b); } }
+  if (st.length!==1 || !isFinite(st[0])) throw 0;
+  return Math.round(st[0]*1e8)/1e8;
+}
+const KEYS = [["AC","ac"],["⌫",""],["÷","op","/"],["×","op","*"],["7"],["8"],["9"],["−","op","-"],["4"],["5"],["6"],["+","op","+"],["1"],["2"],["3"],["=","eq"],["0"],[".",""]];
+KEYS.forEach(([lab,cls,val])=>{
+  const b = el("button",{type:"button",class:cls||null,text:lab,"aria-label":{"⌫":"Apagar","÷":"Dividir","×":"Multiplicar","−":"Subtrair","+":"Somar","=":"Igual","AC":"Limpar"}[lab]||lab,onclick:()=>tecla(val||lab)});
+  if (lab==="=") b.style.gridRow="span 2";
+  if (lab==="0") b.style.gridColumn="span 2";
+  $("#calc-keys").append(b);
+});
+function tecla(v){
+  if (v==="AC"){ expr="0"; nova=true; }
+  else if (v==="⌫"){ expr = expr.slice(0,-1) || "0"; }
+  else if (v==="="){ try{ expr=String(calcular(expr)).replace(".",","); expr=expr.replace(",","."); contar(); }catch(_){ expr="Erro"; } nova=true; }
+  else if ("+-*/".includes(v)){ if(expr==="Erro") expr="0"; expr += v; nova=false; }
+  else { if (nova){ expr = v==="."?"0.":v; nova=false; } else expr += v; }
+  if (expr.length>18) expr = expr.slice(0,18);
+  $("#calc-disp").textContent = expr.replace(/\*/g,"×").replace(/\//g,"÷").replace(/\./g,",");
+}
+function novaConta(){
+  const ops=["+","−","×"], op=ops[Math.floor(Math.random()*3)];
+  let a,b;
+  if (op==="×"){ a=1+Math.floor(Math.random()*10); b=1+Math.floor(Math.random()*10); }
+  else { a=1+Math.floor(Math.random()*50); b=1+Math.floor(Math.random()*50); if(op==="−"&&b>a)[a,b]=[b,a]; }
+  const r = op==="+"?a+b:op==="−"?a-b:a*b;
+  const set = new Set([r]); while(set.size<4){ const d=r+Math.floor(Math.random()*11)-5; if(d>=0) set.add(d); }
+  const opts=[...set].sort(()=>Math.random()-.5);
+  montarQuiz($("#mat-quiz"),{q:`Quanto é ${a} ${op} ${b}?`,opts,ok:opts.indexOf(r)});
+}
+$("#mat-new").onclick=novaConta; novaConta();
+for (let i=1;i<=10;i++) $("#tab-nums").append(el("button",{type:"button","aria-pressed":"false",text:String(i),onclick:e=>{
+  $$("#tab-nums button").forEach(x=>x.setAttribute("aria-pressed",String(x===e.currentTarget)));
+  $("#tab-out").replaceChildren(...Array.from({length:10},(_,k)=>el("div",{text:`${i} × ${k+1} = ${i*(k+1)}`}))); contar();
+}}));
+
+/* Português */
+const PALAVRAS = [["ESCOLA",["ES","CO","LA"]],["AMIGO",["A","MI","GO"]],["COMPUTADOR",["COM","PU","TA","DOR"]],["NATUREZA",["NA","TU","RE","ZA"]],["FAMÍLIA",["FA","MÍ","LI","A"]],["INTERNET",["IN","TER","NET"]],["TECLADO",["TE","CLA","DO"]],["CORAGEM",["CO","RA","GEM"]]];
+let pal, sel=[];
+function novaPalavra(){
+  pal = PALAVRAS[Math.floor(Math.random()*PALAVRAS.length)]; sel=[];
+  $("#pal-alvo").textContent = pal[0]; $("#pal-resp").textContent=""; $("#pal-fb").hidden=true;
+  const emb=[...pal[1]].sort(()=>Math.random()-.5);
+  $("#silabas").replaceChildren(...emb.map(s=>el("button",{type:"button",text:s,onclick:e=>{ sel.push(s); e.currentTarget.disabled=true; $("#pal-resp").textContent=sel.join("-"); }})));
+}
+$("#pal-new").onclick=novaPalavra;
+$("#pal-clear").onclick=()=>{ sel=[]; $("#pal-resp").textContent=""; $$("#silabas button").forEach(b=>b.disabled=false); };
+$("#pal-check").onclick=()=>{
+  const fb=$("#pal-fb"); fb.hidden=false;
+  if (sel.join("")===pal[0]){ fb.textContent="Correto! Você formou a palavra."; contar(); }
+  else { fb.textContent="Ainda não. Tente de novo com calma."; $("#pal-clear").onclick(); }
+};
+novaPalavra();
+$("#ler-historia").onclick=()=>falar($(".story").innerText);
+$("#ler-escrita").onclick=()=>{
+  const v=id=>$(id).value.trim();
+  falar(`Meu nome é ${v("#w1")||"alguém especial"}. Gosto de ${v("#w2")||"muitas coisas"}. Sou bom em ${v("#w3")||"várias coisas"}. Meu sonho é ${v("#w4")||"um futuro incrível"}.`); contar();
+};
+
+/* Desenho */
+const cv=$("#tela"), ctx=cv.getContext("2d");
+let cor="#1F2937", ferr="caneta", desenhando=false;
+function fundo(){ ctx.fillStyle="#fff"; ctx.fillRect(0,0,cv.width,cv.height); }
+fundo();
+const CORES=[["#1F2937","Preto"],["#E53935","Vermelho"],["#D81B60","Rosa"],["#FB8C00","Laranja"],["#FDD835","Amarelo"],["#43A047","Verde"],["#1E88E5","Azul"],["#8E24AA","Roxo"],["#00ACC1","Ciano"],["#8D6E63","Marrom"]];
+CORES.forEach(([c,n],i)=>$("#swatches").append(el("button",{type:"button",class:"swatch",style:`background:${c}`,"aria-label":n,title:n,"aria-pressed":String(i===0),onclick:e=>{
+  cor=c; setFerr("caneta"); $$(".swatch").forEach(x=>x.setAttribute("aria-pressed",String(x===e.currentTarget)));
+}})));
+function setFerr(f){ ferr=f; $("#t-caneta").setAttribute("aria-pressed",String(f==="caneta")); $("#t-borracha").setAttribute("aria-pressed",String(f==="borracha")); }
+$("#t-caneta").onclick=()=>setFerr("caneta"); $("#t-borracha").onclick=()=>setFerr("borracha");
+function pos(e){ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*cv.width/r.width, y:(e.clientY-r.top)*cv.height/r.height}; }
+cv.addEventListener("pointerdown",e=>{ desenhando=true; cv.setPointerCapture(e.pointerId); const p=pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); });
+cv.addEventListener("pointermove",e=>{
+  if(!desenhando) return; const p=pos(e); const t=+$("#t-size").value;
+  ctx.lineCap="round"; ctx.lineJoin="round";
+  ctx.strokeStyle = ferr==="borracha"?"#fff":cor; ctx.lineWidth = ferr==="borracha"?t*3:t;
+  ctx.lineTo(p.x,p.y); ctx.stroke(); ctx.beginPath(); ctx.moveTo(p.x,p.y);
+});
+["pointerup","pointercancel","pointerleave"].forEach(ev=>cv.addEventListener(ev,()=>{ if(desenhando){desenhando=false;} }));
+$("#t-clear").onclick=()=>$("#clear-confirm").hidden=false;
+$("#clear-no").onclick=()=>$("#clear-confirm").hidden=true;
+$("#clear-yes").onclick=()=>{ fundo(); $("#clear-confirm").hidden=true; };
+$$("[data-tpl]").forEach(b=>b.onclick=()=>{
+  fundo(); const W=cv.width/2, H=cv.height/2; ctx.lineWidth=4; ctx.lineCap="round";
+  const t=b.dataset.tpl;
+  if (t==="sol"){ ctx.strokeStyle="#F9A825"; ctx.beginPath(); ctx.arc(W,H,95,0,Math.PI*2); ctx.stroke();
+    for(let i=0;i<12;i++){ const a=i/12*Math.PI*2; ctx.beginPath(); ctx.moveTo(W+Math.cos(a)*115,H+Math.sin(a)*115); ctx.lineTo(W+Math.cos(a)*150,H+Math.sin(a)*150); ctx.stroke(); }
+    ctx.strokeStyle="#333"; ctx.beginPath(); ctx.arc(W-30,H-20,9,0,Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.arc(W+30,H-20,9,0,Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.arc(W,H+15,40,.15*Math.PI,.85*Math.PI); ctx.stroke(); }
+  if (t==="arvore"){ ctx.strokeStyle="#6D4C41"; ctx.strokeRect(W-22,H+30,44,170); ctx.strokeStyle="#43A047";
+    [[0,-40,110],[-90,20,75],[90,20,75]].forEach(([dx,dy,r])=>{ctx.beginPath();ctx.arc(W+dx,H+dy,r,0,Math.PI*2);ctx.stroke();}); }
+  if (t==="casa"){ ctx.strokeStyle="#E65100"; ctx.strokeRect(W-140,H-20,280,200); ctx.beginPath(); ctx.moveTo(W-170,H-20); ctx.lineTo(W,H-150); ctx.lineTo(W+170,H-20); ctx.stroke();
+    ctx.strokeRect(W-30,H+90,60,90); ctx.strokeRect(W-110,H+20,60,55); ctx.strokeRect(W+50,H+20,60,55); }
+  contar();
+});
+
+/* Calma */
+let respOn=false, respT=null, respI=null;
+const FASES=[["Inspire",4,true],["Segure",2,true],["Expire",4,false],["Descanse",2,false]];
+function pararResp(){ respOn=false; clearTimeout(respT); clearInterval(respI); $("#breath").classList.remove("in"); $("#breath").textContent="Toque em começar"; $("#breath-count").textContent=""; $("#breath-btn").textContent="Começar"; }
+function fase(i){
+  if(!respOn) return; const [t,d,g]=FASES[i%4]; const c=$("#breath"); c.textContent=t; c.classList.toggle("in",g);
+  let n=d; $("#breath-count").textContent=n; clearInterval(respI); respI=setInterval(()=>{ n--; if(n>0) $("#breath-count").textContent=n; },1000);
+  respT=setTimeout(()=>fase(i+1), d*1000);
+}
+$("#breath-btn").onclick=()=>{ if(respOn){ pararResp(); return; } respOn=true; $("#breath-btn").textContent="Parar"; contar(); fase(0); };
+
+let audio=null, somAtual=null, somTimer=null;
+function pararSom(){ try{ audio && audio.close(); }catch(_){} audio=null; somAtual=null; clearTimeout(somTimer); $$("#sounds button").forEach(b=>b.setAttribute("aria-pressed","false")); }
+$$("#sounds button").forEach(b=>b.onclick=()=>{
+  const tipo=b.dataset.som; const era=somAtual; pararSom(); if (era===tipo) return;
+  const AC = window.AudioContext||window.webkitAudioContext; if(!AC){ toast("Este navegador não toca sons."); return; }
+  try{
+    audio=new AC(); somAtual=tipo; b.setAttribute("aria-pressed","true");
+    const len=audio.sampleRate*2, buf=audio.createBuffer(1,len,audio.sampleRate), d=buf.getChannelData(0);
+    let last=0; for(let i=0;i<len;i++){ const w=Math.random()*2-1; last = tipo==="chuva"? w : (last+0.02*w)/1.02; d[i]= tipo==="chuva"? w*0.25 : last*3.5; }
+    const src=audio.createBufferSource(); src.buffer=buf; src.loop=true;
+    const f=audio.createBiquadFilter(); f.type= tipo==="chuva"?"highpass":"lowpass"; f.frequency.value= tipo==="chuva"?1500: tipo==="mar"?500:900;
+    const g=audio.createGain(); g.gain.value=.35;
+    if (tipo==="mar"){ const lfo=audio.createOscillator(), lg=audio.createGain(); lfo.frequency.value=.12; lg.gain.value=.25; lfo.connect(lg); lg.connect(g.gain); lfo.start(); }
+    src.connect(f); f.connect(g); g.connect(audio.destination); src.start();
+    somTimer=setTimeout(pararSom,60000); contar();
+  }catch(_){ toast("Não foi possível tocar o som."); }
+});
+$("#g-save").onclick=()=>{ $("#g-fb").hidden=false; contar(); };
+
+/* ================= Guia de inclusão ================= */
+const CATS = {neuro:{nome:"Neurodesenvolvimento",c:"var(--guia)"},aprend:{nome:"Aprendizagem",c:"var(--primary)"},def:{nome:"Deficiências",c:"var(--est)"},ah:{nome:"Altas habilidades",c:"var(--cart)"}};
+const GUIA = [
+ {id:"tea",sigla:"TEA",nome:"Transtorno do Espectro Autista",cat:"neuro",
+  resumo:"Diferenças na comunicação, na interação social e no processamento sensorial, com interesses e rotinas muito próprios.",
+  def:"Condição do neurodesenvolvimento marcada por diferenças persistentes na comunicação e na interação social e por padrões restritos e repetitivos de comportamentos, interesses ou atividades. É um espectro: o nível de suporte necessário varia de pessoa para pessoa (níveis 1, 2 e 3). Muitas pessoas autistas têm sensibilidade aumentada ou diminuída a sons, luzes, texturas e cheiros.",
+  sinais:["Prefere rotina e se desorganiza com mudanças inesperadas","Incômodo com barulho, luz forte ou toque","Dificuldade com ironia, duplo sentido e regras sociais implícitas","Interesse intenso e aprofundado por temas específicos","Pode evitar contato visual ou falar de forma muito literal"],
+  dicas:["Antecipe a rotina com agenda visual e avise mudanças com antecedência","Use linguagem direta e literal, com instruções curtas e por escrito","Ofereça um canto de regulação e combine um sinal para pausa","Aproveite os interesses do estudante como ponte para o conteúdo","Planeje trabalhos em grupo com papéis claros para cada um","Reduza estímulos: lugar longe de portas, ventiladores e janelas barulhentas"],
+  evitar:["Tocar sem avisar ou forçar contato visual","Tratar crise sensorial como birra ou indisciplina","Expor o estudante diante da turma"],
+  lei:"Lei nº 12.764/2012 (Política Nacional dos Direitos da Pessoa com TEA): a pessoa autista é considerada pessoa com deficiência para todos os efeitos legais e tem direito a acompanhante especializado na escola quando comprovada a necessidade. Lei nº 13.977/2020 criou a Carteira de Identificação da Pessoa com TEA (CIPTEA)."},
+ {id:"tdah",sigla:"TDAH",nome:"Transtorno do Déficit de Atenção com Hiperatividade",cat:"neuro",
+  resumo:"Dificuldade persistente para manter a atenção, organizar tarefas e controlar impulsos ou a agitação.",
+  def:"Condição do neurodesenvolvimento caracterizada por um padrão persistente de desatenção e/ou hiperatividade e impulsividade, que aparece em mais de um ambiente (casa, escola) e interfere no dia a dia. Pode se apresentar de forma predominantemente desatenta, hiperativa-impulsiva ou combinada. Não tem relação com falta de inteligência ou de esforço.",
+  sinais:["Perde materiais, esquece prazos e tarefas","Começa várias atividades e não termina","Distrai-se com facilidade com estímulos ao redor","Dificuldade para esperar a vez; responde antes de a pergunta terminar","Levanta-se com frequência ou mexe as mãos e os pés o tempo todo"],
+  dicas:["Divida tarefas longas em etapas curtas com checklist","Sente o estudante perto do professor e longe de portas e janelas","Permita pausas com movimento: entregar materiais, apagar o quadro","Use lembretes visuais, cronômetro e agenda de prazos","Dê retorno imediato e elogie o esforço","Em avaliações, ofereça ambiente com menos distrações e tempo adicional quando previsto no plano"],
+  evitar:["Rotular como preguiçoso ou desinteressado","Tirar o intervalo como castigo","Dar muitas instruções de uma só vez"],
+  lei:"Lei nº 14.254/2021: garante acompanhamento integral na escola para estudantes com dislexia, TDAH ou outro transtorno de aprendizagem, com identificação precoce e apoio da rede de saúde."},
+ {id:"dislexia",sigla:"DIS",nome:"Dislexia",cat:"aprend",
+  resumo:"Dificuldade específica na leitura: decodificar, ler com fluência e escrever as palavras corretamente.",
+  def:"Transtorno específico da aprendizagem de origem neurobiológica, que afeta principalmente a precisão e a fluência na leitura de palavras, a decodificação e a ortografia. Aparece em pessoas com inteligência dentro da média ou acima dela, e não é causado por falta de estudo ou por problemas de visão.",
+  sinais:["Leitura lenta, silabada, com trocas e omissões de letras","Troca de letras parecidas no som ou na forma (p/b, d/t, f/v)","Entende bem quando ouve, mas não quando lê sozinho","Evita ler em voz alta","Texto escrito com muitos erros ortográficos, mesmo sabendo o conteúdo"],
+  dicas:["Leia enunciados em voz alta ou permita leitura por outra pessoa","Use fonte sem serifa, tamanho maior e espaçamento entre linhas","Valorize respostas orais e avalie o conteúdo, não a ortografia","Ofereça mais tempo em provas e atividades de leitura","Use audiolivros, leitores de tela e mapas mentais"],
+  evitar:["Pedir leitura em voz alta para a turma sem combinar antes","Descontar nota por erros de ortografia em outras disciplinas","Copiar longos textos do quadro"],
+  lei:"Lei nº 14.254/2021: acompanhamento integral para estudantes com dislexia na educação básica."},
+ {id:"discalculia",sigla:"DCL",nome:"Discalculia",cat:"aprend",
+  resumo:"Dificuldade específica com números: noção de quantidade, fatos matemáticos e cálculos.",
+  def:"Transtorno específico da aprendizagem que afeta o senso numérico, a memorização de fatos aritméticos, a precisão e fluência nos cálculos e o raciocínio matemático. Não se explica por falta de ensino ou por deficiência intelectual.",
+  sinais:["Conta nos dedos mesmo em contas simples","Confunde sinais (+, −, ×) e a ordem dos números","Dificuldade com horas, dinheiro e medidas","Não memoriza a tabuada","Ansiedade intensa em aulas e provas de matemática"],
+  dicas:["Use material concreto: ábaco, material dourado, dinheiro de brinquedo","Permita tabuada de consulta e calculadora quando o objetivo não for o cálculo","Mostre o passo a passo com cores e exemplos resolvidos","Relacione os problemas com situações do cotidiano","Avalie o raciocínio, não só o resultado final"],
+  evitar:["Cobrar tabuada decorada como condição para avançar","Expor erros no quadro","Provas com tempo muito curto"],
+  lei:"Lei nº 14.254/2021 (outros transtornos de aprendizagem)."},
+ {id:"disgrafia",sigla:"DGF",nome:"Disgrafia e disortografia",cat:"aprend",
+  resumo:"Dificuldades na escrita: traçado das letras (disgrafia) ou regras ortográficas (disortografia).",
+  def:"A disgrafia afeta a parte motora da escrita: letra ilegível, traçado irregular, lentidão e cansaço ao escrever. A disortografia afeta a escrita correta das palavras, com erros persistentes de ortografia mesmo após o ensino. Ambas são transtornos específicos da expressão escrita.",
+  sinais:["Letra difícil de ler, tamanho e espaçamento irregulares","Escreve muito devagar e se cansa rápido","Segura o lápis com muita força","Erros ortográficos que persistem mesmo depois de corrigidos"],
+  dicas:["Permita digitar, gravar áudio ou responder oralmente","Ofereça folhas com pauta ampliada e engrossador de lápis","Reduza a cópia do quadro: entregue o texto impresso","Corrija a ortografia de forma separada da avaliação do conteúdo"],
+  evitar:["Pedir para passar a limpo como punição","Comparar a letra com a de colegas"],
+  lei:"Lei nº 14.254/2021 (outros transtornos de aprendizagem)."},
+ {id:"tod",sigla:"TOD",nome:"Transtorno Opositor Desafiador",cat:"neuro",
+  resumo:"Padrão frequente de irritabilidade, desafio às regras e discussões com figuras de autoridade.",
+  def:"Padrão persistente, por pelo menos seis meses, de humor raivoso ou irritável, comportamento questionador ou desafiador e, às vezes, atitudes vingativas, dirigido principalmente a adultos e figuras de autoridade. Frequentemente aparece junto com o TDAH. Não é simples falta de limites: exige manejo consistente e acolhedor.",
+  sinais:["Perde a calma com facilidade","Discute com adultos e se recusa a seguir regras","Culpa os outros pelos próprios erros","Irrita-se com facilidade e guarda ressentimento"],
+  dicas:["Combine regras claras, poucas e sempre as mesmas, com consequências previsíveis","Ofereça escolhas: “você prefere começar pela questão 1 ou pela 3?”","Converse em particular, com voz calma, sem disputa de poder diante da turma","Reforce imediatamente os comportamentos positivos","Trabalhe em parceria com a família e, se houver, com o acompanhamento psicológico"],
+  evitar:["Entrar em discussão ou ironizar","Ameaças que não serão cumpridas","Punições públicas"],
+  lei:"Estudantes com TOD podem ter plano de apoio pedagógico construído com a família e a equipe escolar."},
+ {id:"di",sigla:"DI",nome:"Deficiência Intelectual",cat:"def",
+  resumo:"Limitações no funcionamento intelectual e nas habilidades do dia a dia, que surgem na infância.",
+  def:"Condição caracterizada por limitações significativas no funcionamento intelectual (raciocínio, resolução de problemas, aprendizagem abstrata) e no comportamento adaptativo (habilidades conceituais, sociais e práticas), com início no período de desenvolvimento. O grau de apoio necessário varia muito entre as pessoas.",
+  sinais:["Precisa de mais tempo e de mais repetições para aprender","Dificuldade com conceitos abstratos","Aprende melhor com exemplos concretos e visuais","Pode precisar de apoio em tarefas de autonomia"],
+  dicas:["Parta do concreto para o abstrato, com objetos e imagens","Divida o conteúdo em pequenas etapas e revise com frequência","Defina objetivos individuais no PEI, ligados ao conteúdo da turma","Use tarefas com sentido prático para a vida do estudante","Valorize cada avanço e envolva o estudante nas atividades coletivas"],
+  evitar:["Infantilizar o estudante ou a linguagem","Deixá-lo só com atividades de colorir sem objetivo pedagógico"],
+  lei:"Lei Brasileira de Inclusão (Lei nº 13.146/2015): garante sistema educacional inclusivo em todos os níveis e adaptações razoáveis."},
+ {id:"down",sigla:"SD",nome:"Síndrome de Down",cat:"def",
+  resumo:"Condição genética (trissomia do cromossomo 21), geralmente com deficiência intelectual em graus variados.",
+  def:"Condição genética causada pela presença de uma cópia extra do cromossomo 21. Costuma envolver deficiência intelectual em graus variados, tônus muscular mais baixo e, em alguns casos, alterações auditivas ou visuais. Muitos estudantes aprendem muito bem por meio visual e se beneficiam de rotinas e da convivência com a turma.",
+  sinais:["Aprendizagem visual forte","Fala pode ser mais difícil de entender que a compreensão","Pode cansar mais rápido em tarefas motoras finas","Precisa de mais tempo para processar instruções"],
+  dicas:["Use imagens, pictogramas e demonstrações","Dê instruções curtas, uma de cada vez, e confirme a compreensão","Estimule a leitura global de palavras com apoio visual","Adapte materiais para a coordenação motora fina","Incentive a participação e a autonomia nas atividades da turma"],
+  evitar:["Falar com o estudante como se fosse uma criança pequena","Subestimar o que ele pode aprender"],
+  lei:"Lei Brasileira de Inclusão (Lei nº 13.146/2015)."},
+ {id:"dv",sigla:"DV",nome:"Deficiência Visual",cat:"def",
+  resumo:"Cegueira ou baixa visão, com necessidade de recursos táteis, sonoros ou de ampliação.",
+  def:"Inclui a cegueira (ausência total ou quase total da visão, com uso do Braille) e a baixa visão (visão reduzida mesmo com óculos, com uso de ampliação e recursos ópticos). Cada estudante usa a visão residual de um jeito, por isso é essencial perguntar o que funciona para ele.",
+  sinais:["Aproxima muito o material dos olhos","Dificuldade para ler o quadro","Sensibilidade à luz ou cansaço visual","Desorientação em ambientes novos"],
+  dicas:["Descreva em voz alta o que escreve no quadro e o que mostra em imagens","Ofereça materiais ampliados, em Braille ou digitais acessíveis","Use leitores de tela e audiodescrição","Mantenha a sala organizada e avise sobre mudanças de móveis","Ofereça modelos táteis em ciências e matemática"],
+  evitar:["Dizer “isto aqui” ou “aquilo ali” sem descrever","Mudar objetos de lugar sem avisar"],
+  lei:"Lei nº 4.169/1962 oficializa o Braille; Lei Brasileira de Inclusão (Lei nº 13.146/2015) garante recursos de acessibilidade."},
+ {id:"surdez",sigla:"DA",nome:"Surdez e deficiência auditiva",cat:"def",
+  resumo:"Perda auditiva total ou parcial; para muitos surdos, a Libras é a primeira língua.",
+  def:"A deficiência auditiva vai de perdas leves a profundas. Muitas pessoas surdas se comunicam em Libras (Língua Brasileira de Sinais) como primeira língua e aprendem o português escrito como segunda língua. Outras usam aparelho auditivo ou implante coclear e leitura labial.",
+  sinais:["Não responde quando chamado de costas","Pede para repetir com frequência","Observa muito os colegas para entender o que fazer","Dificuldade em textos longos em português"],
+  dicas:["Garanta intérprete de Libras e posicione-o visível para o estudante","Fale de frente, sem cobrir a boca e sem virar para o quadro enquanto explica","Use muito apoio visual: imagens, vídeos com legenda, esquemas","Escreva no quadro as palavras-chave e as tarefas","Avalie o conteúdo considerando o português como segunda língua"],
+  evitar:["Gritar ou falar exageradamente devagar","Depender só de explicações orais"],
+  lei:"Lei nº 10.436/2002 reconhece a Libras; Decreto nº 5.626/2005 regulamenta; Lei nº 14.191/2021 inclui a educação bilíngue de surdos na LDB."},
+ {id:"df",sigla:"DF",nome:"Deficiência Física",cat:"def",
+  resumo:"Alterações na mobilidade ou na coordenação motora, como paralisia cerebral, lesão medular ou amputação.",
+  def:"Alteração completa ou parcial de uma ou mais partes do corpo, que compromete a função física, como paralisia cerebral, lesão medular, amputações e malformações. Não afeta, por si só, a capacidade de aprender, mas exige acessibilidade física e, às vezes, tecnologia assistiva para escrita e comunicação.",
+  sinais:["Usa cadeira de rodas, muletas ou andador","Dificuldade para escrever à mão ou manusear materiais","Cansaço físico em deslocamentos longos"],
+  dicas:["Garanta rotas acessíveis, mesa adaptada e altura adequada dos materiais","Ofereça tecnologia assistiva: engrossadores, teclado adaptado, pranchas de comunicação","Planeje atividades de educação física com adaptações para participação real","Pergunte ao estudante como prefere receber ajuda antes de ajudar"],
+  evitar:["Empurrar a cadeira de rodas sem pedir","Excluir de passeios e atividades práticas"],
+  lei:"Lei Brasileira de Inclusão (Lei nº 13.146/2015): acessibilidade e tecnologia assistiva."},
+ {id:"ahsd",sigla:"AH/SD",nome:"Altas Habilidades ou Superdotação",cat:"ah",
+  resumo:"Potencial elevado em uma ou mais áreas, com grande criatividade e envolvimento com a tarefa.",
+  def:"Estudantes que demonstram potencial elevado em áreas isoladas ou combinadas: intelectual, acadêmica, liderança, psicomotora, artes e criatividade. Costumam ter grande envolvimento com temas do seu interesse. Também fazem parte do público da educação especial e podem ter necessidades emocionais e sociais específicas, inclusive junto com TDAH ou TEA (dupla excepcionalidade).",
+  sinais:["Aprende muito rápido e se entedia com repetição","Faz perguntas profundas e fora do comum","Vocabulário avançado e interesse intenso por temas específicos","Pode ter desempenho irregular quando desmotivado"],
+  dicas:["Ofereça enriquecimento: projetos, pesquisas, desafios e olimpíadas","Permita avançar em conteúdos que já domina","Conecte o estudante com mentores e clubes de ciências","Cuide também do emocional: perfeccionismo e isolamento são comuns"],
+  evitar:["Usar o estudante apenas como “ajudante” da turma","Achar que não precisa de apoio porque vai bem nas notas"],
+  lei:"LDB, art. 59, inclui estudantes com altas habilidades ou superdotação na educação especial; Lei nº 13.234/2015 prevê cadastro e identificação desses estudantes."}
+];
+let gCat="todos", gBusca="";
+const semAcento = s => s.normalize("NFD").replace(new RegExp("[\\u0300-\\u036f]","g"),"").toLowerCase();
+function renderGuia(){
+  const box=$("#g-cats"); box.replaceChildren();
+  [["todos","Todos"],...Object.entries(CATS).map(([k,v])=>[k,v.nome])].forEach(([k,n])=>box.append(el("button",{class:"chip",type:"button","aria-pressed":String(gCat===k),text:n,onclick:()=>{gCat=k;renderGuia();}})));
+  const q=semAcento(gBusca);
+  const lista=GUIA.filter(g=>(gCat==="todos"||g.cat===gCat) && (!q || semAcento([g.nome,g.sigla,g.resumo,g.def,...g.dicas,...g.sinais].join(" ")).includes(q)));
+  $("#g-cards").replaceChildren(...(lista.length?lista.map(g=>{
+    const c=CATS[g.cat];
+    return el("button",{class:"gcard",type:"button",style:`--c:${c.c}`,onclick:()=>abrirGuia(g)},
+      el("div",{class:"top"}, el("span",{class:"sigla",text:g.sigla}), el("span",{class:"tag",text:c.nome})),
+      el("h3",{text:g.nome}), el("p",{text:g.resumo}), el("span",{class:"more",text:"Definição e dicas →"}));
+  }):[el("p",{class:"muted",text:"Nada encontrado. Tente outra palavra."})]));
+}
+$("#g-busca").addEventListener("input",e=>{ gBusca=e.target.value; renderGuia(); });
+function abrirGuia(g){
+  const c=CATS[g.cat];
+  abrirModal(
+    el("div",{class:"modal-head"},
+      el("div",{class:"stack",style:"gap:6px"}, el("span",{class:"tag",text:c.nome}), el("h2",{id:"modal-title",text:`${g.nome} (${g.sigla})`})),
+      el("button",{class:"btn small",onclick:fecharModal},"Fechar ✕")),
+    el("div",{class:"detail stack"},
+      el("div",null, el("h4",{text:"O que é"}), el("p",{text:g.def})),
+      el("div",{class:"box"}, el("h4",{text:"Sinais que podem aparecer em sala"}), el("ul",null,g.sinais.map(s=>el("li",{text:s})))),
+      el("div",{class:"grid g2"},
+        el("div",{class:"box do"}, el("h4",{text:"✓ Estratégias que ajudam"}), el("ul",null,g.dicas.map(s=>el("li",{text:s})))),
+        el("div",{class:"box dont"}, el("h4",{text:"✕ Evite"}), el("ul",null,g.evitar.map(s=>el("li",{text:s}))))),
+      el("p",{class:"law"}, el("strong",{text:"Base legal: "}), g.lei),
+      el("p",{class:"muted",style:"font-size:.88rem",text:"Informação educativa. Cada estudante é único: confirme as estratégias com a família, o AEE e os profissionais que acompanham o estudante."})));
+}
+renderGuia();
+
+/* ================= Narrativas ================= */
+const TAGS = ["Diagnóstico","Escola","Rotina","Direitos","Rede de apoio","Conquistas","Desafios"];
+let NARR = {contato:"",narrativas:[]}, nTag="Todas", artifactNs=null, podeGerenciar=false;
+const FALLBACK = {"contato":"Coordenação pedagógica da escola (entregue impresso ou peça o contato do professor responsável)","narrativas":[]};
+async function carregarNarrativas(){
+  try{ const r=await fetch("narrativas.json",{cache:"no-store"}); if(!r.ok) throw 0; NARR=await r.json(); }
+  catch(_){ NARR=FALLBACK; }
+  if (!Array.isArray(NARR.narrativas)) NARR.narrativas=[];
+  renderNarr();
+}
+const fmtData = d => { try{ return new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"long",year:"numeric"}); }catch(_){ return d; } };
+function renderNarr(){
+  const box=$("#n-tags"); box.replaceChildren();
+  ["Todas",...TAGS].forEach(t=>box.append(el("button",{class:"chip",type:"button","aria-pressed":String(nTag===t),text:t,onclick:()=>{nTag=t;renderNarr();}})));
+  const lista = NARR.narrativas.filter(n=>nTag==="Todas"||(n.tags||[]).includes(nTag)).sort((a,b)=>(a.exemplo?1:0)-(b.exemplo?1:0) || String(b.data).localeCompare(String(a.data)));
+  $("#n-empty").hidden = lista.length>0;
+  $("#n-list").replaceChildren(...lista.map(n=>el("article",{class:"ncard"},
+    n.exemplo?el("span",{class:"flag",text:"Exemplo ilustrativo"}):null,
+    el("h3",{text:n.titulo}),
+    el("p",{class:"by",text:[n.autoria,n.sobre].filter(Boolean).join(" · ")}),
+    el("p",{class:"excerpt",text:(n.texto||"").replace(/^Este é um texto fictício[^\n]*\n+/,"")}),
+    el("div",{class:"chips"},(n.tags||[]).map(t=>el("span",{class:"tag",text:t}))),
+    el("div",{class:"foot"}, el("span",{class:"muted",style:"font-size:.85rem",text:n.data?fmtData(n.data):""}), el("button",{class:"btn small",onclick:()=>abrirNarr(n)},"Ler história completa")))));
+}
+function abrirNarr(n){
+  abrirModal(
+    el("div",{class:"modal-head"},
+      el("div",{class:"stack",style:"gap:6px"}, n.exemplo?el("span",{class:"flag",text:"Exemplo ilustrativo"}):el("span",{class:"eyebrow",style:"color:var(--narr)",text:"Narrativa"}), el("h2",{id:"modal-title",text:n.titulo}),
+        el("p",{class:"muted",text:[n.autoria,n.sobre,n.data?fmtData(n.data):""].filter(Boolean).join(" · ")})),
+      el("button",{class:"btn small",onclick:fecharModal},"Fechar ✕")),
+    el("div",null, el("button",{class:"btn small",onclick:()=>falar(n.titulo+". "+n.texto)},"🔊 Ouvir a história")),
+    el("div",{class:"reading"}, (n.texto||"").split(/\n{2,}/).map(p=>el("p",{text:p}))),
+    el("div",{class:"chips"},(n.tags||[]).map(t=>el("span",{class:"tag",text:t}))));
+}
+/* Envio de história */
+$("#n-share-open").onclick=()=>{
+  const f = {titulo:el("input",{type:"text",id:"s-titulo",maxlength:"90",placeholder:"Ex.: O primeiro dia na escola nova"}),
+    autoria:el("select",{id:"s-autoria"}, ["Anônima","Somente o primeiro nome","Nome completo"].map(o=>el("option",{text:o}))),
+    nome:el("input",{type:"text",id:"s-nome",maxlength:"80",placeholder:"Seu nome (não será publicado se escolher anônima)"}),
+    sobre:el("input",{type:"text",id:"s-sobre",maxlength:"120",placeholder:"Ex.: Mãe de um adolescente autista de 15 anos"}),
+    texto:el("textarea",{id:"s-texto",maxlength:"5000",style:"min-height:200px",placeholder:"Conte do seu jeito: como foi o diagnóstico, a chegada na escola, o que ajudou, o que ainda falta, uma conquista…"}),
+    c1:el("input",{type:"checkbox",id:"s-c1"}), c2:el("input",{type:"checkbox",id:"s-c2"})};
+  const tagSel=[];
+  const tagBox=el("div",{class:"chips"}, TAGS.map(t=>el("button",{type:"button",class:"chip","aria-pressed":"false",text:t,onclick:e=>{ const i=tagSel.indexOf(t); if(i>=0) tagSel.splice(i,1); else tagSel.push(t); e.currentTarget.setAttribute("aria-pressed",String(i<0)); }})));
+  const out=el("div",{class:"stack",hidden:true});
+  const gerar=()=>{
+    if (!f.titulo.value.trim()||!f.texto.value.trim()){ toast("Preencha o título e a sua história."); return; }
+    if (!f.c1.checked||!f.c2.checked){ toast("Marque as duas autorizações para gerar o texto."); return; }
+    const txt = `NARRATIVA PARA O PROJETO "APRENDER É INCRÍVEL"\n\nTítulo: ${f.titulo.value.trim()}\nComo quer ser identificada: ${f.autoria.value}${f.nome.value.trim()?` (${f.nome.value.trim()})`:""}\nSobre: ${f.sobre.value.trim()||"—"}\nTemas: ${tagSel.join(", ")||"—"}\n\n${f.texto.value.trim()}\n\nAutorizo a publicação desta narrativa no site da escola, após revisão da equipe, e confirmo que não incluí dados que identifiquem meu filho ou minha filha (nome completo, turma, endereço).\nData: ${new Date().toLocaleDateString("pt-BR")}`;
+    const pre=el("div",{class:"preview-out",id:"s-out",tabindex:"0",text:txt});
+    out.replaceChildren(
+      el("h3",{text:"Pronto! Agora envie para a escola"}),
+      el("p",{text:`Copie o texto abaixo e entregue para: ${NARR.contato||"a coordenação pedagógica da escola"}.`}),
+      pre,
+      el("div",null, el("button",{class:"btn primary",style:"background:var(--narr);border-color:var(--narr)",onclick:async()=>{
+        try{ await navigator.clipboard.writeText(txt); toast("Texto copiado. Agora é só colar na mensagem."); }
+        catch(_){ const r=document.createRange(); r.selectNodeContents(pre); const s=getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selecionei o texto: use Copiar no seu aparelho."); }
+      }},"Copiar texto")),
+      el("p",{class:"muted",style:"font-size:.9rem",text:"A equipe lê todas as histórias com cuidado. Ela só aparece no site depois de revisada, do jeito que você autorizou."}));
+    out.hidden=false; out.scrollIntoView({behavior:"smooth",block:"start"});
+  };
+  abrirModal(
+    el("div",{class:"modal-head"}, el("div",{class:"stack",style:"gap:6px"}, el("span",{class:"eyebrow",style:"color:var(--narr)",text:"Sua voz importa"}), el("h2",{id:"modal-title",text:"Compartilhe sua história"})), el("button",{class:"btn small",onclick:fecharModal},"Fechar ✕")),
+    el("p",{class:"muted",text:"Escreva aqui, gere o texto e envie para a escola. Nada é enviado automaticamente."}),
+    el("div",{class:"share-form"},
+      el("div",null, el("label",{class:"lbl",for:"s-titulo",text:"Título da história"}), f.titulo),
+      el("div",{class:"grid g2"}, el("div",null, el("label",{class:"lbl",for:"s-autoria",text:"Como quer aparecer"}), f.autoria), el("div",null, el("label",{class:"lbl",for:"s-nome",text:"Seu nome (opcional)"}), f.nome)),
+      el("div",null, el("label",{class:"lbl",for:"s-sobre",text:"Sobre você (opcional)"}), f.sobre),
+      el("div",null, el("span",{class:"lbl",text:"Temas da história"}), tagBox),
+      el("div",null, el("label",{class:"lbl",for:"s-texto",text:"Sua história"}), f.texto),
+      el("label",{class:"check",for:"s-c1"}, f.c1, el("span",{text:"Autorizo a publicação no site da escola, depois de revisada pela equipe."})),
+      el("label",{class:"check",for:"s-c2"}, f.c2, el("span",{text:"Não incluí o nome completo, a turma ou o endereço do meu filho ou da minha filha."})),
+      el("div",null, el("button",{class:"btn primary",style:"background:var(--narr);border-color:var(--narr)",onclick:gerar},"Gerar texto para envio"))),
+    out);
+};
+
+/* Gerenciar (dono) */
+function slug(s){ return semAcento(s).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"historia"; }
+$("#n-admin").onclick=()=>abrirAdmin();
+function abrirAdmin(editar){
+  const dados = JSON.parse(JSON.stringify(NARR));
+  const lista = el("div",{class:"stack"});
+  const renderLista=()=>{
+    lista.replaceChildren(...(dados.narrativas.length?dados.narrativas.map((n,i)=>el("div",{class:"notice",style:"--c:var(--narr);display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"},
+      el("span",null, el("strong",{text:n.titulo}), n.exemplo?el("span",{class:"tag",style:"margin-left:8px",text:"exemplo"}):null, el("br"), el("span",{class:"muted",style:"font-size:.88rem",text:[n.autoria,n.sobre].filter(Boolean).join(" · ")})),
+      el("span",{style:"display:flex;gap:6px"}, el("button",{class:"btn small",onclick:()=>preencher(n,i)},"Editar"), el("button",{class:"btn small",onclick:()=>{ dados.narrativas.splice(i,1); renderLista(); }},"Remover")))):[el("p",{class:"muted",text:"Nenhuma narrativa. Adicione a primeira abaixo."})]));
+  };
+  const f={titulo:el("input",{type:"text",id:"m-titulo"}),autoria:el("input",{type:"text",id:"m-autoria",placeholder:"Ex.: Maria S. ou Anônima"}),sobre:el("input",{type:"text",id:"m-sobre",placeholder:"Ex.: Mãe de estudante com TDAH"}),data:el("input",{type:"text",id:"m-data",placeholder:"AAAA-MM-DD"}),texto:el("textarea",{id:"m-texto",style:"min-height:180px"})};
+  let idxEd=-1; const tagSel=new Set();
+  const tagBox=el("div",{class:"chips"});
+  const renderTags=()=>tagBox.replaceChildren(...TAGS.map(t=>el("button",{type:"button",class:"chip","aria-pressed":String(tagSel.has(t)),text:t,onclick:()=>{ tagSel.has(t)?tagSel.delete(t):tagSel.add(t); renderTags(); }})));
+  const limpar=()=>{ idxEd=-1; Object.values(f).forEach(x=>x.value=""); f.data.value=new Date().toISOString().slice(0,10); tagSel.clear(); renderTags(); btnAdd.textContent="Adicionar narrativa"; };
+  function preencher(n,i){ idxEd=i; f.titulo.value=n.titulo||""; f.autoria.value=n.autoria||""; f.sobre.value=n.sobre||""; f.data.value=n.data||""; f.texto.value=n.texto||""; tagSel.clear(); (n.tags||[]).forEach(t=>tagSel.add(t)); renderTags(); btnAdd.textContent="Atualizar narrativa"; f.titulo.focus(); }
+  const btnAdd=el("button",{class:"btn",onclick:()=>{
+    if(!f.titulo.value.trim()||!f.texto.value.trim()){ toast("Título e texto são obrigatórios."); return; }
+    const n={id: idxEd>=0?dados.narrativas[idxEd].id:(slug(f.titulo.value)+"-"+Date.now().toString(36)), exemplo:false, titulo:f.titulo.value.trim(), autoria:f.autoria.value.trim()||"Anônima", sobre:f.sobre.value.trim(), tags:[...tagSel], data:f.data.value.trim()||new Date().toISOString().slice(0,10), texto:f.texto.value.trim()};
+    if (idxEd>=0) dados.narrativas[idxEd]=n; else dados.narrativas.unshift(n);
+    limpar(); renderLista(); toast("Lista atualizada. Clique em Salvar e publicar para valer no site.");
+  }},"Adicionar narrativa");
+  const contato=el("input",{type:"text",id:"m-contato",value:dados.contato||""});
+  const btnSalvar=el("button",{class:"btn primary",onclick:async()=>{
+    dados.contato=contato.value.trim();
+    btnSalvar.disabled=true; btnSalvar.textContent="Publicando…";
+    try{
+      await artifactNs.publish({"narrativas.json":{content:JSON.stringify(dados,null,2),contentType:"application/json"}});
+      NARR=dados; renderNarr(); fecharModal(); toast("Narrativas publicadas.");
+    }catch(e){
+      const c=e&&e.code;
+      if (c==="conflict") toast("Outra pessoa salvou antes. A página vai recarregar com a versão nova.");
+      else if (c==="not_writer"||c==="not_granted"){ podeGerenciar=false; $("#n-admin").hidden=true; fecharModal(); toast("Você está só visualizando esta página."); }
+      else if (c==="capability_disabled") toast("Salvar não está disponível aqui (a página pode estar compartilhada publicamente). Peça a atualização ao Claude.");
+      else toast("Não foi possível publicar agora. Tente de novo em instantes.");
+      btnSalvar.disabled=false; btnSalvar.textContent="Salvar e publicar";
+    }
+  }},"Salvar e publicar");
+  abrirModal(
+    el("div",{class:"modal-head"}, el("div",{class:"stack",style:"gap:6px"}, el("span",{class:"eyebrow",text:"Área da equipe"}), el("h2",{id:"modal-title",text:"Gerenciar narrativas"})), el("button",{class:"btn small",onclick:fecharModal},"Fechar ✕")),
+    el("p",{class:"muted",text:"Publique aqui as histórias recebidas e autorizadas. As mudanças só valem depois de “Salvar e publicar”."}),
+    lista,
+    el("div",{class:"panel stack",style:"box-shadow:none"},
+      el("h3",{text:"Nova narrativa"}),
+      el("div",null, el("label",{class:"lbl",for:"m-titulo",text:"Título"}), f.titulo),
+      el("div",{class:"grid g2"}, el("div",null, el("label",{class:"lbl",for:"m-autoria",text:"Autoria (como autorizado)"}), f.autoria), el("div",null, el("label",{class:"lbl",for:"m-data",text:"Data"}), f.data)),
+      el("div",null, el("label",{class:"lbl",for:"m-sobre",text:"Sobre"}), f.sobre),
+      el("div",null, el("span",{class:"lbl",text:"Temas"}), tagBox),
+      el("div",null, el("label",{class:"lbl",for:"m-texto",text:"Texto (separe parágrafos com linha em branco)"}), f.texto),
+      el("div",null, btnAdd)),
+    el("div",null, el("label",{class:"lbl",for:"m-contato",text:"Para quem as mães devem enviar a história"}), contato),
+    el("div",{style:"display:flex;gap:10px;flex-wrap:wrap"}, btnSalvar, el("button",{class:"btn",onclick:fecharModal},"Cancelar")));
+  renderLista(); limpar();
+}
+
+/* ================= Cartilhas: matriz ================= */
+["TEA","TDAH","Dislexia e discalculia","Deficiência intelectual","Surdez","Deficiência visual","Altas habilidades"].forEach(p=>
+  $("#matrix-body").append(el("tr",null, el("th",{scope:"row",text:p}), [0,1,2,3].map(()=>el("td",{class:"soon",text:"Em elaboração"})))));
+
+/* ================= Modal ================= */
+let lastFocus=null;
+function abrirModal(...kids){ lastFocus=document.activeElement; const c=$("#modal-card"); c.replaceChildren(...kids); c.scrollTop=0; $("#modal").hidden=false; c.querySelector("button,input,textarea,select")?.focus(); }
+function fecharModal(){ $("#modal").hidden=true; pararFala(); lastFocus?.focus?.(); }
+$("#modal").addEventListener("click",e=>{ if(e.target.id==="modal") fecharModal(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("#modal").hidden) fecharModal(); });
+
+/* ================= Início ================= */
+go((location.hash||"").slice(1)||"inicio");
+carregarNarrativas();
+(async()=>{
+  const c=window.claude; if(!c||!c.use) return;
+  c.use("downloads").then(d=>{ if(!d) return; const b=$("#t-save"); b.hidden=false; b.onclick=()=>cv.toBlob(async blob=>{ try{ await d.save({filename:"meu-desenho.png",data:blob}); contar(); }catch(_){ } },"image/png"); }).catch(()=>{});
+  try{
+    artifactNs = await c.use("artifact");
+    const u = await c.use("user");
+    if (artifactNs && u){ const pode = (await u.isOwner())===true || (await u.canEdit())===true; if (pode){ podeGerenciar=true; $("#n-admin").hidden=false; } }
+  }catch(_){}
+})();
+})();
+</script>
+
+</body></html>

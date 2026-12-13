@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌟 Aprender é Incrível! - Escola Moreninhas</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --amarelo: #FFD93D;
+    --laranja: #FF6B35;
+    --verde: #4CAF50;
+    --azul: #2196F3;
+    --roxo: #9C27B0;
+    --rosa: #E91E8C;
+    --azul-claro: #00BCD4;
+    --fundo: #FFF8F0;
+    --texto: #2D2D2D;
+    --branco: #FFFFFF;
+    --sombra: 0 4px 20px rgba(0,0,0,0.12);
+    --raio: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    overflow-x: hidden;
+  }
+
+  /* ACESSIBILIDADE */
+  .btn-acessibilidade {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 9999;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    max-width: 200px;
+  }
+
+  .btn-acess {
+    background: var(--texto);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-family: 'Nunito', sans-serif;
+    cursor: pointer;
+    font-weight: 700;
+    transition: transform 0.2s;
+  }
+  .btn-acess:hover { transform: scale(1.05); }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, var(--azul) 0%, var(--roxo) 100%);
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+    animation: pulsar 4s ease-in-out infinite;
+  }
+
+  @keyframes pulsar {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .emojis-header {
+    font-size: 36px;
+    margin-bottom: 8px;
+    animation: balançar 2s ease-in-out infinite;
+  }
+
+  @keyframes balançar {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  header h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(24px, 5vw, 48px);
+    color: white;
+    text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+    position: relative;
+  }
+
+  header p {
+    color: rgba(255,255,255,0.9);
+    font-size: clamp(14px, 2.5vw, 18px);
+    margin-top: 8px;
+    font-weight: 600;
+    position: relative;
+  }
+
+  .escola-tag {
+    display: inline-block;
+    background: var(--amarelo);
+    color: var(--texto);
+    padding: 4px 16px;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+
+  /* NAV */
+  nav {
+    background: white;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 50px;
+    border: 3px solid transparent;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    color: white;
+  }
+
+  .nav-btn:hover, .nav-btn.ativo {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    filter: brightness(1.1);
+  }
+
+  .nav-btn span.icone { font-size: 18px; }
+
+  /* SEÇÕES */
+  section { display: none; padding: 30px 20px; max-width: 1000px; margin: 0 auto; }
+  section.ativa { display: block; }
+
+  .titulo-secao {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(22px, 4vw, 36px);
+    text-align: center;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .titulo-secao span { display: inline-block; }
+
+  /* CARDS */
+  .grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+
+  .card {
+    background: white;
+    border-radius: var(--raio);
+    padding: 24px;
+    box-shadow: var(--sombra);
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 3px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    border-radius: var(--raio) var(--raio) 0 0;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+  }
+
+  .card .emoji { font-size: 52px; margin-bottom: 12px; display: block; }
+  .card h3 { font-family: 'Fredoka One', cursive; font-size: 20px; margin-bottom: 8px; }
+  .card p { font-size: 14px; color: #666; line-height: 1.5; }
+
+  /* ATIVIDADES */
+  .atividade-box {
+    background: white;
+    border-radius: var(--raio);
+    padding: 28px;
+    box-shadow: var(--sombra);
+    margin-bottom: 24px;
+  }
+
+  .atividade-box h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 22px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* QUIZ */
+  .quiz-pergunta {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding: 16px;
+    background: #f0f4ff;
+    border-radius: 12px;
+    border-left: 5px solid var(--azul);
+  }
+
+  .quiz-opcoes { display: grid; gap: 10px; }
+
+  .quiz-opcao {
+    padding: 14px 20px;
+    border-radius: 12px;
+    border: 3px solid #e0e0e0;
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .quiz-opcao:hover { border-color: var(--azul); background: #f0f7ff; transform: translateX(4px); }
+  .quiz-opcao.certa { border-color: var(--verde); background: #e8f5e9; color: #2e7d32; }
+  .quiz-opcao.errada { border-color: var(--laranja); background: #fff3e0; color: #e65100; }
+
+  .feedback-quiz {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 16px;
+    text-align: center;
+    display: none;
+  }
+
+  .feedback-quiz.certa { background: #e8f5e9; color: #2e7d32; border: 2px solid var(--verde); }
+  .feedback-quiz.errada { background: #fff3e0; color: #e65100; border: 2px solid var(--laranja); }
+
+  /* BOTÕES */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 50px;
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.25s;
+    color: white;
+    margin-top: 12px;
+  }
+
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+
+  .btn-verde { background: var(--verde); }
+  .btn-azul { background: var(--azul); }
+  .btn-roxo { background: var(--roxo); }
+  .btn-laranja { background: var(--laranja); }
+  .btn-rosa { background: var(--rosa); }
+
+  /* EDITOR DE CÓDIGO */
+  .editor-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 600px) { .editor-container { grid-template-columns: 1fr; } }
+
+  textarea.codigo {
+    width: 100%;
+    height: 200px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 3px solid #e0e0e0;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.2s;
+    background: #1e1e2e;
+    color: #cdd6f4;
+    line-height: 1.6;
+  }
+
+  textarea.codigo:focus { border-color: var(--azul); }
+
+  .preview-frame {
+    width: 100%;
+    height: 200px;
+    border-radius: 12px;
+    border: 3px solid #e0e0e0;
+    background: white;
+  }
+
+  /* DESENHO */
+  canvas {
+    border-radius: 12px;
+    border: 3px solid #e0e0e0;
+    cursor: crosshair;
+    touch-action: none;
+    display: block;
+    max-width: 100%;
+  }
+
+  .cores-paleta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .cor-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 3px solid white;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  .cor-btn:hover, .cor-btn.ativa { transform: scale(1.3); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+
+  .ferramentas-desenho {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    align-items: center;
+  }
+
+  .ferramenta-btn {
+    padding: 8px 16px;
+    border-radius: 50px;
+    border: 2px solid #ddd;
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .ferramenta-btn.ativo { background: var(--azul); color: white; border-color: var(--azul); }
+
+  input[type=range] { accent-color: var(--azul); cursor: pointer; }
+
+  /* PROGRESSÃO */
+  .progresso-container {
+    background: #f0f4ff;
+    border-radius: var(--raio);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .progresso-titulo { font-weight: 800; margin-bottom: 12px; font-size: 16px; }
+
+  .barra-progresso {
+    background: #e0e0e0;
+    border-radius: 50px;
+    height: 16px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+
+  .barra-fill {
+    height: 100%;
+    border-radius: 50px;
+    transition: width 0.5s ease;
+    background: linear-gradient(90deg, var(--verde), var(--azul-claro));
+  }
+
+  /* ESTRELAS */
+  .estrelas {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    font-size: 32px;
+    margin: 16px 0;
+  }
+
+  .estrela { transition: transform 0.3s; cursor: default; }
+  .estrela.brilhando { animation: brilhar 1s ease-in-out; }
+
+  @keyframes brilhar {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.4) rotate(15deg); }
+  }
+
+  /* MASCOTE */
+  .mascote {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    font-size: 52px;
+    cursor: pointer;
+    z-index: 500;
+    animation: flutuando 3s ease-in-out infinite;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+  }
+
+  @keyframes flutuando {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .balao-mascote {
+    position: fixed;
+    bottom: 90px;
+    right: 16px;
+    background: white;
+    border-radius: 16px;
+    padding: 14px 18px;
+    max-width: 200px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.4;
+    z-index: 500;
+    display: none;
+    border: 2px solid var(--amarelo);
+  }
+
+  .balao-mascote::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    right: 24px;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid var(--amarelo);
+  }
+
+  /* TABELA DE EMOÇÕES */
+  .grid-emocoes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .emocao-card {
+    background: white;
+    border-radius: 16px;
+    padding: 14px 8px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: transform 0.2s;
+    border: 3px solid transparent;
+  }
+
+  .emocao-card:hover { transform: scale(1.08); }
+  .emocao-card.selecionada { border-color: var(--azul); }
+  .emocao-card .emoji-grande { font-size: 38px; display: block; margin-bottom: 6px; }
+  .emocao-card span { font-size: 12px; font-weight: 700; color: #555; }
+
+  /* CONTADOR PONTOS */
+  .pontos-display {
+    position: fixed;
+    top: 60px;
+    left: 10px;
+    background: var(--amarelo);
+    border-radius: 50px;
+    padding: 8px 16px;
+    font-weight: 800;
+    font-size: 14px;
+    box-shadow: var(--sombra);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ANIMAÇÃO PARABÉNS */
+  .confete {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9000;
+    display: none;
+  }
+
+  .particula {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    animation: cair linear forwards;
+  }
+
+  @keyframes cair {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* RESPIRAÇÃO */
+  .circulo-respiracao {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--azul-claro), var(--azul));
+    margin: 24px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.5s ease;
+    box-shadow: 0 0 40px rgba(33, 150, 243, 0.4);
+  }
+
+  .circulo-respiracao.inspirar { transform: scale(1.4); }
+  .circulo-respiracao.expirar { transform: scale(0.8); }
+
+  /* MODO ALTO CONTRASTE */
+  body.alto-contraste {
+    background: #000;
+    color: #fff;
+  }
+
+  body.alto-contraste .card,
+  body.alto-contraste .atividade-box,
+  body.alto-contraste nav {
+    background: #111;
+    color: #fff;
+    border: 2px solid #fff;
+  }
+
+  body.alto-contraste .quiz-pergunta { background: #222; color: #fff; }
+
+  /* FONTE GRANDE */
+  body.fonte-grande { font-size: 120%; }
+
+  /* LOADING */
+  .loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+  }
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #e0e0e0;
+    border-top-color: var(--azul);
+    border-radius: 50%;
+    animation: girar 0.8s linear infinite;
+  }
+
+  @keyframes girar { to { transform: rotate(360deg); } }
+
+  /* DICAS VISUAIS */
+  .dica-box {
+    background: linear-gradient(135deg, #fff9c4, #fff3e0);
+    border: 2px solid var(--amarelo);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .dica-box .icone { font-size: 22px; flex-shrink: 0; }
+  .dica-box p { font-size: 14px; line-height: 1.5; font-weight: 600; }
+
+  /* PASSO A PASSO */
+  .passo {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    padding: 14px;
+    background: #f8f9ff;
+    border-radius: 12px;
+  }
+
+  .passo-num {
+    min-width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 900;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .passo p { font-size: 15px; line-height: 1.5; font-weight: 600; margin: 0; }
+
+  /* GLOSSÁRIO */
+  .termo {
+    padding: 14px;
+    border-radius: 12px;
+    border-left: 5px solid var(--roxo);
+    background: #f3e5f5;
+    margin-bottom: 12px;
+  }
+
+  .termo h4 { color: var(--roxo); font-size: 16px; margin-bottom: 4px; }
+  .termo p { font-size: 14px; color: #555; }
+
+  /* RESPONSIVIDADE */
+  @media (max-width: 480px) {
+    .editor-container { grid-template-columns: 1fr; }
+    .btn-acessibilidade { max-width: 150px; }
+    .btn-acess { font-size: 11px; padding: 4px 8px; }
+  }
+
+  /* SEÇÃO INÍCIO */
+  .boas-vindas {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #667eea22, #764ba222);
+    border-radius: var(--raio);
+    margin-bottom: 24px;
+  }
+
+  .boas-vindas .emoji-grande { font-size: 64px; display: block; margin-bottom: 16px; }
+  .boas-vindas h2 { font-family: 'Fredoka One', cursive; font-size: clamp(20px, 4vw, 32px); margin-bottom: 10px; }
+  .boas-vindas p { font-size: 16px; color: #555; line-height: 1.6; max-width: 500px; margin: 0 auto 16px; }
+
+  .modulos-inicio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+  }
+
+  .modulo-btn {
+    background: white;
+    border: 3px solid transparent;
+    border-radius: 18px;
+    padding: 20px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: var(--sombra);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  .modulo-btn:hover { transform: translateY(-6px); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+  .modulo-btn .emoji { font-size: 40px; display: block; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<!-- ACESSIBILIDADE -->
+<div class="btn-acessibilidade" role="toolbar" aria-label="Ferramentas de acessibilidade">
+  <button class="btn-acess" onclick="alternarContraste()" title="Modo alto contraste">🌓 Contraste</button>
+  <button class="btn-acess" onclick="aumentarFonte()" title="Aumentar fonte">A+ Fonte</button>
+  <button class="btn-acess" onclick="narrar()" title="Narrar página">🔊 Áudio</button>
+</div>
+
+<!-- PONTOS -->
+<div class="pontos-display" aria-live="polite">
+  ⭐ <span id="pontos-texto">0 pontos</span>
+</div>
+
+<!-- CONFETE -->
+<div class="confete" id="confete" aria-hidden="true"></div>
+
+<!-- HEADER -->
+<header role="banner">
+  <div class="emojis-header" aria-hidden="true">🌟 📚 🎯</div>
+  <h1>Aprender é Incrível!</h1>
+  <p>Seu espaço especial de aprendizagem</p>
+  <div class="escola-tag">🏫 Escola Estadual das Moreninhas — Campo Grande/MS</div>
+</header>
+
+<!-- NAV -->
+<nav role="navigation" aria-label="Menu principal">
+  <button class="nav-btn ativo" onclick="irPara('inicio')" style="background:#9C27B0">
+    <span class="icone">🏠</span> Início
+  </button>
+  <button class="nav-btn" onclick="irPara('emocoes')" style="background:#E91E8C">
+    <span class="icone">😊</span> Emoções
+  </button>
+  <button class="nav-btn" onclick="irPara('web')" style="background:#2196F3">
+    <span class="icone">💻</span> Web Dev
+  </button>
+  <button class="nav-btn" onclick="irPara('matematica')" style="background:#4CAF50">
+    <span class="icone">🔢</span> Matemática
+  </button>
+  <button class="nav-btn" onclick="irPara('portugues')" style="background:#FF6B35">
+    <span class="icone">📖</span> Português
+  </button>
+  <button class="nav-btn" onclick="irPara('desenho')" style="background:#00BCD4">
+    <span class="icone">🎨</span> Desenho
+  </button>
+  <button class="nav-btn" onclick="irPara('relaxar')" style="background:#FF9800">
+    <span class="icone">🌿</span> Relaxar
+  </button>
+</nav>
+
+<!-- INÍCIO -->
+<section id="inicio" class="ativa" role="main">
+  <div class="boas-vindas">
+    <span class="emoji-grande">🌟</span>
+    <h2>Olá! Bem-vindo(a) ao seu espaço!</h2>
+    <p>Aqui você aprende no <strong>seu tempo</strong>, do <strong>seu jeito</strong>. Cada atividade foi feita especialmente pra você. Escolha por onde quer começar!</p>
+    <div class="estrelas" id="estrelas-inicio">
+      <span class="estrela">⭐</span>
+      <span class="estrela">⭐</span>
+      <span class="estrela">⭐</span>
+      <span class="estrela">⭐</span>
+      <span class="estrela">⭐</span>
+    </div>
+  </div>
+
+  <div class="progresso-container">
+    <p class="progresso-titulo">📊 Seu progresso hoje</p>
+    <div class="barra-progresso">
+      <div class="barra-fill" id="barra-prog" style="width: 0%"></div>
+    </div>
+    <p style="font-size:13px; color:#666; font-weight:600" id="texto-prog">Complete atividades para ganhar pontos! 🚀</p>
+  </div>
+
+  <h2 class="titulo-secao" style="color: var(--roxo)">📚 O que você quer aprender hoje?</h2>
+
+  <div class="modulos-inicio">
+    <button class="modulo-btn" onclick="irPara('emocoes')" style="border-color:#E91E8C">
+      <span class="emoji">😊</span>
+      Como estou me sentindo?
+    </button>
+    <button class="modulo-btn" onclick="irPara('web')" style="border-color:#2196F3">
+      <span class="emoji">💻</span>
+      Criar páginas web
+    </button>
+    <button class="modulo-btn" onclick="irPara('matematica')" style="border-color:#4CAF50">
+      <span class="emoji">🔢</span>
+      Matemática divertida
+    </button>
+    <button class="modulo-btn" onclick="irPara('portugues')" style="border-color:#FF6B35">
+      <span class="emoji">📖</span>
+      Leitura e escrita
+    </button>
+    <button class="modulo-btn" onclick="irPara('desenho')" style="border-color:#00BCD4">
+      <span class="emoji">🎨</span>
+      Desenhar e colorir
+    </button>
+    <button class="modulo-btn" onclick="irPara('relaxar')" style="border-color:#FF9800">
+      <span class="emoji">🌿</span>
+      Momento de calma
+    </button>
+  </div>
+
+  <div class="dica-box" style="margin-top:20px">
+    <span class="icone">💡</span>
+    <p>Dica: Você pode usar os botões no topo da página para <strong>aumentar a fonte</strong> ou <strong>mudar o contraste</strong> se ajudar a enxergar melhor!</p>
+  </div>
+</section>
+
+<!-- EMOÇÕES -->
+<section id="emocoes">
+  <h2 class="titulo-secao" style="color: var(--rosa)">😊 Como você está se sentindo agora?</h2>
+
+  <div class="atividade-box">
+    <h3>🎭 Escolha a emoção que você sente:</h3>
+    <div class="grid-emocoes" role="group" aria-label="Escolha sua emoção">
+      <div class="emocao-card" onclick="selecionarEmocao(this,'Feliz 😄','Que ótimo! Aproveite esse sentimento incrível!')" tabindex="0" role="button">
+        <span class="emoji-grande">😄</span>
+        <span>Feliz</span>
+      </div>
+      <div class="emocao-card" onclick="selecionarEmocao(this,'Triste 😢','Tudo bem ficar triste. Respira fundo, isso vai passar.')" tabindex="0" role="button">
+        <span class="emoji-grande">😢</span>
+        <span>Triste</span>
+      </div>
+      <div class="emocao-card" onclick="selecionarEmocao(this,'Animado 🤩','Sua energia é incrível! Vamos aprender juntos!')" tabindex="0" role="button">
+        <span class="emoji-grande">🤩</span>
+        <span>Animado</span>
+      </div>
+      <div class="emocao-card" onclick="selecionarEmocao(this,'Com raiva 😠','Raiva é normal. Tenta respirar devagar 3 vezes.')" tabindex="0" role="button">
+        <span class="emoji-grande">😠</span>
+        <span>Com raiva</span>
+      </div>
+      <div class="emocao-card" onclick="selecionarEmocao(this,'Ansioso 😰','Vai devagar. Você não precisa fazer tudo de uma vez.')" tabindex="0" role="button">
+        <span class="emoji-grande">😰</span>
+        <span>Ansioso</span>
+      </div>
+      <div class="emocao-card" onclick="selecionarEmocao(this,'Calmo 😌','Que paz! É o momento perfeito para aprender.')" tabindex="0" role="button">
+        <span class="emoji-grande">😌</span>
+        <span>Calmo</span>
+      </div>
+      <div class="emocao-card" onclick="selecionarEmocao(this,'Cansado 😴','Tudo bem descansar. Tenta fazer uma atividade leve.')" tabindex="0" role="button">
+        <span class="emoji-grande">😴</span>
+        <span>Cansado</span>
+      </div>
+      <div class="emocao-card" onclick="selecionarEmocao(this,'Orgulhoso 🥹','Você tem muito motivo para se orgulhar!')" tabindex="0" role="button">
+        <span class="emoji-grande">🥹</span>
+        <span>Orgulhoso</span>
+      </div>
+    </div>
+
+    <div id="resposta-emocao" style="display:none; margin-top:16px; padding:20px; background:#f0f7ff; border-radius:14px; border-left:5px solid var(--azul)">
+      <p style="font-weight:800; font-size:17px" id="texto-emocao"></p>
+      <p style="font-size:14px; color:#555; margin-top:6px" id="dica-emocao"></p>
+    </div>
+  </div>
+
+  <div class="atividade-box">
+    <h3>🎨 Termômetro das Emoções</h3>
+    <p style="margin-bottom:16px; color:#666">Clique no termômetro para mostrar a intensidade do que você sente (1 = pouco, 10 = muito):</p>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px">
+      <div id="termometro-container" style="display:flex; gap:6px; flex-wrap:wrap">
+      </div>
+    </div>
+    <p style="font-size:15px; font-weight:700" id="texto-termometro">Clique em um número!</p>
+  </div>
+
+  <div class="atividade-box">
+    <h3>💬 Quiz: Reconhecendo Emoções</h3>
+    <div class="quiz-pergunta">Quando alguém está sorrindo com os olhos brilhando, provavelmente está sentindo...</div>
+    <div class="quiz-opcoes">
+      <button class="quiz-opcao" onclick="responderQuiz(this, false, 'emocao-quiz')">😢 Tristeza</button>
+      <button class="quiz-opcao" onclick="responderQuiz(this, true, 'emocao-quiz')">😄 Alegria</button>
+      <button class="quiz-opcao" onclick="responderQuiz(this, false, 'emocao-quiz')">😠 Raiva</button>
+      <button class="quiz-opcao" onclick="responderQuiz(this, false, 'emocao-quiz')">😴 Sono</button>
+    </div>
+    <div class="feedback-quiz" id="emocao-quiz"></div>
+  </div>
+</section>
+
+<!-- WEB DEV -->
+<section id="web">
+  <h2 class="titulo-secao" style="color: var(--azul)">💻 Desenvolvendo para a Web</h2>
+
+  <div class="dica-box">
+    <span class="icone">🌐</span>
+    <p>HTML, CSS e JavaScript são as 3 linguagens que constroem todas as páginas da internet! Vamos aprender passo a passo.</p>
+  </div>
+
+  <!-- GLOSSÁRIO -->
+  <div class="atividade-box">
+    <h3>📖 Vocabulário Importante</h3>
+    <div class="termo">
+      <h4>🏗️ HTML (HyperText Markup Language)</h4>
+      <p>É como a <strong>estrutura</strong> de uma casa — paredes, teto e chão. No site, é o texto, as imagens e os botões.</p>
+    </div>
+    <div class="termo">
+      <h4>🎨 CSS (Cascading Style Sheets)</h4>
+      <p>É como a <strong>decoração</strong> da casa — cores, cortinas e móveis. No site, define cores, tamanhos e posições.</p>
+    </div>
+    <div class="termo">
+      <h4>⚙️ JavaScript</h4>
+      <p>É a <strong>eletricidade</strong> da casa — faz as coisas funcionarem. No site, cria botões que funcionam, animações etc.</p>
+    </div>
+  </div>
+
+  <!-- EDITOR 1: HTML -->
+  <div class="atividade-box">
+    <h3>🏗️ Atividade 1: Escrevendo HTML</h3>
+    <div class="dica-box">
+      <span class="icone">💡</span>
+      <p>Tags HTML ficam entre <strong>&lt; &gt;</strong>. Elas sempre têm abertura e fechamento. Exemplo: <code>&lt;p&gt;texto&lt;/p&gt;</code></p>
+    </div>
+    <div class="passo">
+      <div class="passo-num" style="background:var(--azul)">1</div>
+      <p>Digite ou edite o código HTML na caixa à esquerda</p>
+    </div>
+    <div class="passo">
+      <div class="passo-num" style="background:var(--azul)">2</div>
+      <p>Clique em "▶ Executar" para ver o resultado ao lado</p>
+    </div>
+    <div class="editor-container">
+      <div>
+        <p style="font-weight:800; margin-bottom:8px; font-size:13px">✏️ Seu código HTML:</p>
+        <textarea class="codigo" id="editor-html" aria-label="Editor de código HTML" spellcheck="false">&lt;h1&gt;Olá, meu nome é...&lt;/h1&gt;
+&lt;p&gt;Eu tenho &lt;strong&gt;16 anos&lt;/strong&gt; e gosto de:&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;🎮 Jogos&lt;/li&gt;
+  &lt;li&gt;🎵 Música&lt;/li&gt;
+  &lt;li&gt;📚 Aprender&lt;/li&gt;
+&lt;/ul&gt;</textarea>
+        <button class="btn btn-azul" onclick="executarHTML()">▶ Executar</button>
+      </div>
+      <div>
+        <p style="font-weight:800; margin-bottom:8px; font-size:13px">👁️ Resultado:</p>
+        <iframe class="preview-frame" id="preview-html" title="Visualização do código HTML"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDITOR 2: CSS -->
+  <div class="atividade-box">
+    <h3>🎨 Atividade 2: Colorindo com CSS</h3>
+    <div class="editor-container">
+      <div>
+        <p style="font-weight:800; margin-bottom:8px; font-size:13px">✏️ HTML + CSS:</p>
+        <textarea class="codigo" id="editor-css" aria-label="Editor de código HTML com CSS" spellcheck="false">&lt;style&gt;
+  body {
+    background: #ffe4e1;
+    font-family: Arial;
+    text-align: center;
+    padding: 20px;
+  }
+  h1 {
+    color: #e91e8c;
+    font-size: 28px;
+  }
+  p {
+    color: #333;
+    font-size: 18px;
+  }
+&lt;/style&gt;
+
+&lt;h1&gt;🌸 Meu Site Colorido!&lt;/h1&gt;
+&lt;p&gt;Posso mudar as cores como eu quiser!&lt;/p&gt;</textarea>
+        <button class="btn btn-rosa" onclick="executarCSS()">▶ Executar</button>
+      </div>
+      <div>
+        <p style="font-weight:800; margin-bottom:8px; font-size:13px">👁️ Resultado:</p>
+        <iframe class="preview-frame" id="preview-css" title="Visualização do código CSS"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDITOR 3: JS -->
+  <div class="atividade-box">
+    <h3>⚡ Atividade 3: Botão com JavaScript</h3>
+    <div class="editor-container">
+      <div>
+        <p style="font-weight:800; margin-bottom:8px; font-size:13px">✏️ HTML + JS:</p>
+        <textarea class="codigo" id="editor-js" aria-label="Editor de código JavaScript" spellcheck="false">&lt;style&gt;
+  body { font-family: Arial; text-align: center; padding: 20px; }
+  button {
+    padding: 14px 28px;
+    font-size: 18px;
+    background: #9c27b0;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+  }
+  #mensagem { font-size: 24px; margin-top: 20px; }
+&lt;/style&gt;
+
+&lt;button onclick="mostrarMensagem()"&gt;
+  🎉 Clique aqui!
+&lt;/button&gt;
+&lt;div id="mensagem"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+function mostrarMensagem() {
+  document.getElementById('mensagem').innerHTML =
+    '🌟 Parabéns! Você criou seu primeiro botão!';
+}
+&lt;/script&gt;</textarea>
+        <button class="btn btn-roxo" onclick="executarJS()">▶ Executar</button>
+      </div>
+      <div>
+        <p style="font-weight:800; margin-bottom:8px; font-size:13px">👁️ Resultado:</p>
+        <iframe class="preview-frame" id="preview-js" title="Visualização do código JavaScript"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ WEB -->
+  <div class="atividade-box">
+    <h3>❓ Quiz: Web Dev</h3>
+    <div class="quiz-pergunta">Qual linguagem é usada para deixar um site COLORIDO e bonito?</div>
+    <div class="quiz-opcoes">
+      <button class="quiz-opcao" onclick="responderQuiz(this, false, 'web-quiz')">🏗️ HTML</button>
+      <button class="quiz-opcao" onclick="responderQuiz(this, true, 'web-quiz')">🎨 CSS</button>
+      <button class="quiz-opcao" onclick="responderQuiz(this, false, 'web-quiz')">⚙️ JavaScript</button>
+    </div>
+    <div class="feedback-quiz" id="web-quiz"></div>
+  </div>
+</section>
+
+<!-- MATEMÁTICA -->
+<section id="matematica">
+  <h2 class="titulo-secao" style="color: var(--verde)">🔢 Matemática Divertida</h2>
+
+  <!-- CALCULADORA VISUAL -->
+  <div class="atividade-box">
+    <h3>🧮 Calculadora Visual</h3>
+    <p style="color:#666; margin-bottom:16px">Use a calculadora para resolver as contas!</p>
+    <div style="background:#1e1e2e; border-radius:16px; padding:20px; max-width:300px; margin:0 auto">
+      <div id="display-calc" style="background:#0d1117; color:#cdd6f4; font-size:28px; font-family:monospace; padding:12px 16px; border-radius:8px; text-align:right; margin-bottom:12px; min-height:50px; word-break:break-all">0</div>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px">
+        <button class="calc-btn" onclick="calcBtn('AC')" style="background:#ff6b6b; grid-column:span 2">AC</button>
+        <button class="calc-btn" onclick="calcBtn('⌫')">⌫</button>
+        <button class="calc-btn" onclick="calcBtn('/')">÷</button>
+        <button class="calc-btn" onclick="calcBtn('7')">7</button>
+        <button class="calc-btn" onclick="calcBtn('8')">8</button>
+        <button class="calc-btn" onclick="calcBtn('9')">9</button>
+        <button class="calc-btn" onclick="calcBtn('*')">×</button>
+        <button class="calc-btn" onclick="calcBtn('4')">4</button>
+        <button class="calc-btn" onclick="calcBtn('5')">5</button>
+        <button class="calc-btn" onclick="calcBtn('6')">6</button>
+        <button class="calc-btn" onclick="calcBtn('-')">−</button>
+        <button class="calc-btn" onclick="calcBtn('1')">1</button>
+        <button class="calc-btn" onclick="calcBtn('2')">2</button>
+        <button class="calc-btn" onclick="calcBtn('3')">3</button>
+        <button class="calc-btn" onclick="calcBtn('+')">+</button>
+        <button class="calc-btn" onclick="calcBtn('0')" style="grid-column:span 2">0</button>
+        <button class="calc-btn" onclick="calcBtn('.')">.</button>
+        <button class="calc-btn" onclick="calcBtn('=')" style="background:#4caf50">=</button>
+      </div>
+    </div>
+    <style>
+      .calc-btn {
+        background: #313244;
+        color: #cdd6f4;
+        border: none;
+        border-radius: 8px;
+        padding: 14px;
+        font-size: 18px;
+        font-family: 'Nunito', sans-serif;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .calc-btn:hover { background: #45475a; transform: scale(1.05); }
+      .calc-btn:active { transform: scale(0.95); }
+    </style>
+  </div>
+
+  <!-- QUIZ MAT -->
+  <div class="atividade-box">
+    <h3>🎯 Desafio de Matemática</h3>
+    <div id="mat-pergunta" class="quiz-pergunta">Carregando...</div>
+    <div class="quiz-opcoes" id="mat-opcoes"></div>
+    <div class="feedback-quiz" id="mat-quiz"></div>
+    <button class="btn btn-verde" onclick="novaContaMat()" style="margin-top:16px">🔄 Nova conta</button>
+  </div>
+
+  <!-- TABUADA VISUAL -->
+  <div class="atividade-box">
+    <h3>✖️ Tabuada Visual</h3>
+    <p style="color:#666; margin-bottom:12px">Escolha um número para ver a tabuada:</p>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px">
+      <script>
+        // botões serão criados inline ao carregar
+      </script>
+    </div>
+    <div id="botoes-tabuada" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px"></div>
+    <div id="tabuada-resultado" style="display:none; background:#e8f5e9; border-radius:14px; padding:16px">
+      <div id="tabuada-conteudo" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTUGUÊS -->
+<section id="portugues">
+  <h2 class="titulo-secao" style="color: var(--laranja)">📖 Português — Leitura e Escrita</h2>
+
+  <!-- PALAVRAS -->
+  <div class="atividade-box">
+    <h3>🔤 Jogo das Palavras — Clique nas sílabas na ordem certa!</h3>
+    <p style="color:#666; margin-bottom:16px">Forme a palavra <strong id="palavra-alvo" style="color:var(--laranja); font-size:18px"></strong>:</p>
+    <div id="silabas-embaralhadas" style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px"></div>
+    <div style="display:flex; gap:8px; align-items:center; min-height:50px; padding:12px; background:#f5f5f5; border-radius:12px; flex-wrap:wrap">
+      <span style="color:#aaa; font-size:13px">Sua resposta: </span>
+      <span id="resposta-silabas" style="font-size:22px; font-weight:800; color:var(--laranja)"></span>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px">
+      <button class="btn btn-laranja" onclick="verificarPalavra()">✅ Verificar</button>
+      <button class="btn" style="background:#aaa" onclick="novaPalavra()">🔄 Nova palavra</button>
+    </div>
+    <div id="feedback-palavra" style="display:none; margin-top:12px; padding:12px; border-radius:10px; font-weight:700; font-size:16px"></div>
+  </div>
+
+  <!-- TEXTO -->
+  <div class="atividade-box">
+    <h3>✍️ Leitura com Compreensão</h3>
+    <div style="background:#fff9f0; border-radius:12px; padding:20px; margin-bottom:16px; border-left:5px solid var(--laranja); line-height:1.7; font-size:16px">
+      <p><strong>🌊 O Mar e o Menino</strong></p><br>
+      <p>João tinha 15 anos e morava perto do mar. Todos os dias, antes da escola, ele ia até a praia observar as ondas. Ele não sabia nadar, mas amava o barulho das ondas — era como uma música para ele.</p><br>
+      <p>Um dia, ele encontrou uma garrafa com um bilhete dentro: "Quem encontrar isso, plante uma árvore." João foi até a escola, contou para os amigos e juntos plantaram uma mangueira no pátio.</p><br>
+      <p>Três anos depois, a mangueira já dava sombra para todos na hora do recreio.</p>
+    </div>
+
+    <div class="quiz-pergunta">O que João fazia ANTES de ir para a escola?</div>
+    <div class="quiz-opcoes">
+      <button class="quiz-opcao" onclick="responderQuiz(this, false, 'port-quiz1')">🏊 Nadava no mar</button>
+      <button class="quiz-opcao" onclick="responderQuiz(this, true, 'port-quiz1')">🌊 Observava as ondas</button>
+      <button class="quiz-opcao" onclick="responderQuiz(this, false, 'port-quiz1')">🌳 Plantava árvores</button>
+    </div>
+    <div class="feedback-quiz" id="port-quiz1"></div>
+  </div>
+
+  <!-- ESCRITA -->
+  <div class="atividade-box">
+    <h3>✏️ Escreva sobre você!</h3>
+    <p style="color:#666; margin-bottom:16px">Complete as frases abaixo com suas próprias palavras:</p>
+    <div style="display:grid; gap:14px">
+      <label style="font-weight:700">🙋 Meu nome é: <input type="text" class="input-escrita" placeholder="...seu nome..." aria-label="Seu nome"></label>
+      <label style="font-weight:700">🎂 Tenho: <input type="text" class="input-escrita" placeholder="...sua idade..." aria-label="Sua idade"> anos</label>
+      <label style="font-weight:700">❤️ Gosto de: <input type="text" class="input-escrita" placeholder="...o que você gosta..." aria-label="O que você gosta"></label>
+      <label style="font-weight:700">🌟 Meu sonho é: <input type="text" class="input-escrita" placeholder="...seu sonho..." aria-label="Seu sonho"></label>
+    </div>
+    <button class="btn btn-laranja" onclick="lerTexto()" style="margin-top:14px">🔊 Ler o que escrevi</button>
+    <style>
+      .input-escrita {
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-family: 'Nunito', sans-serif;
+        font-size: 15px;
+        outline: none;
+        transition: border-color 0.2s;
+        width: 200px;
+        margin-left: 6px;
+      }
+      .input-escrita:focus { border-color: var(--laranja); }
+    </style>
+  </div>
+</section>
+
+<!-- DESENHO -->
+<section id="desenho">
+  <h2 class="titulo-secao" style="color: var(--azul-claro)">🎨 Desenho Livre</h2>
+
+  <div class="atividade-box">
+    <h3>🖌️ Tela de Desenho</h3>
+
+    <div class="ferramentas-desenho">
+      <button class="ferramenta-btn ativo" id="btn-caneta" onclick="selecionarFerramenta('caneta')">✏️ Caneta</button>
+      <button class="ferramenta-btn" id="btn-borracha" onclick="selecionarFerramenta('borracha')">🧹 Borracha</button>
+      <span style="font-weight:700; font-size:13px">Tamanho:</span>
+      <input type="range" min="2" max="40" value="6" id="tamanho-pincel" aria-label="Tamanho do pincel" style="width:80px">
+      <button class="ferramenta-btn" onclick="limparCanvas()" style="background:#ff4444; color:white; border-color:#ff4444">🗑️ Apagar tudo</button>
+      <button class="ferramenta-btn" onclick="salvarDesenho()" style="background:var(--verde); color:white; border-color:var(--verde)">💾 Salvar</button>
+    </div>
+
+    <div class="cores-paleta" role="group" aria-label="Paleta de cores">
+      <button class="cor-btn ativa" style="background:#2D2D2D" onclick="mudarCor('#2D2D2D',this)" title="Preto" aria-label="Preto"></button>
+      <button class="cor-btn" style="background:#E74C3C" onclick="mudarCor('#E74C3C',this)" title="Vermelho" aria-label="Vermelho"></button>
+      <button class="cor-btn" style="background:#E91E8C" onclick="mudarCor('#E91E8C',this)" title="Rosa" aria-label="Rosa"></button>
+      <button class="cor-btn" style="background:#FF9800" onclick="mudarCor('#FF9800',this)" title="Laranja" aria-label="Laranja"></button>
+      <button class="cor-btn" style="background:#FFD93D" onclick="mudarCor('#FFD93D',this)" title="Amarelo" aria-label="Amarelo"></button>
+      <button class="cor-btn" style="background:#4CAF50" onclick="mudarCor('#4CAF50',this)" title="Verde" aria-label="Verde"></button>
+      <button class="cor-btn" style="background:#2196F3" onclick="mudarCor('#2196F3',this)" title="Azul" aria-label="Azul"></button>
+      <button class="cor-btn" style="background:#9C27B0" onclick="mudarCor('#9C27B0',this)" title="Roxo" aria-label="Roxo"></button>
+      <button class="cor-btn" style="background:#00BCD4" onclick="mudarCor('#00BCD4',this)" title="Ciano" aria-label="Ciano"></button>
+      <button class="cor-btn" style="background:#FFFFFF; border:2px solid #ddd" onclick="mudarCor('#FFFFFF',this)" title="Branco" aria-label="Branco"></button>
+    </div>
+
+    <canvas id="tela-desenho" width="700" height="400" aria-label="Tela de desenho"></canvas>
+  </div>
+
+  <!-- TEMPLATES -->
+  <div class="atividade-box">
+    <h3>🎭 Colorir — Clique para baixar e imprimir!</h3>
+    <div class="grid-cards">
+      <div class="card" onclick="desenharTemplate('sol')" style="border-color:var(--amarelo)">
+        <span class="emoji">☀️</span>
+        <h3>Sol Sorridente</h3>
+        <p>Desenhe e pinte um sol alegre!</p>
+      </div>
+      <div class="card" onclick="desenharTemplate('arvore')" style="border-color:var(--verde)">
+        <span class="emoji">🌳</span>
+        <h3>Árvore da Vida</h3>
+        <p>Crie sua própria árvore mágica!</p>
+      </div>
+      <div class="card" onclick="desenharTemplate('casa')" style="border-color:var(--laranja)">
+        <span class="emoji">🏠</span>
+        <h3>Casa Feliz</h3>
+        <p>Desenhe a casa dos seus sonhos!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELAXAR -->
+<section id="relaxar">
+  <h2 class="titulo-secao" style="color: #FF9800">🌿 Momento de Calma</h2>
+
+  <div class="atividade-box" style="text-align:center">
+    <h3>🌬️ Respiração Guiada</h3>
+    <p style="color:#666; margin-bottom:8px">Clique no círculo e siga as instruções:</p>
+    <div class="circulo-respiracao" id="circulo-resp" onclick="iniciarRespiracao()" role="button" tabindex="0" aria-label="Clique para iniciar respiração guiada">
+      Clique<br>para<br>começar
+    </div>
+    <p id="texto-resp" style="font-weight:700; font-size:18px; color:#555"></p>
+    <p id="contagem-resp" style="font-size:36px; font-weight:900; color:var(--azul); margin-top:8px"></p>
+  </div>
+
+  <div class="atividade-box">
+    <h3>🎵 Sons Relaxantes</h3>
+    <p style="color:#666; margin-bottom:16px">Clique em um som para ouvir:</p>
+    <div class="grid-cards">
+      <div class="card" onclick="tocarSom('chuva')" style="border-color:#2196F3">
+        <span class="emoji">🌧️</span>
+        <h3>Chuva</h3>
+        <p>Som suave de chuva caindo</p>
+      </div>
+      <div class="card" onclick="tocarSom('floresta')" style="border-color:#4CAF50">
+        <span class="emoji">🌿</span>
+        <h3>Floresta</h3>
+        <p>Pássaros e vento nas árvores</p>
+      </div>
+      <div class="card" onclick="tocarSom('mar')" style="border-color:#00BCD4">
+        <span class="emoji">🌊</span>
+        <h3>Mar</h3>
+        <p>Ondas do oceano calmo</p>
+      </div>
+    </div>
+    <div id="som-ativo" style="display:none; margin-top:12px; padding:14px; background:#e3f2fd; border-radius:12px; font-weight:700; text-align:center">
+      ▶️ Imagine esse som... feche os olhos e respire fundo. 🌿
+    </div>
+  </div>
+
+  <div class="atividade-box">
+    <h3>📝 Diário de Gratidão</h3>
+    <p style="color:#666; margin-bottom:16px">Escreva 3 coisas boas que aconteceram hoje ou que você é grato(a):</p>
+    <div style="display:grid; gap:12px">
+      <div style="display:flex; gap:10px; align-items:center">
+        <span style="font-size:22px">1️⃣</span>
+        <input type="text" class="input-escrita" style="flex:1; width:auto" placeholder="Hoje eu fui grato por..." aria-label="Gratidão 1">
+      </div>
+      <div style="display:flex; gap:10px; align-items:center">
+        <span style="font-size:22px">2️⃣</span>
+        <input type="text" class="input-escrita" style="flex:1; width:auto" placeholder="Algo bom que aconteceu..." aria-label="Gratidão 2">
+      </div>
+      <div style="display:flex; gap:10px; align-items:center">
+        <span style="font-size:22px">3️⃣</span>
+        <input type="text" class="input-escrita" style="flex:1; width:auto" placeholder="Alguém que me ajudou foi..." aria-label="Gratidão 3">
+      </div>
+    </div>
+    <button class="btn" style="background:var(--laranja); margin-top:14px" onclick="salvarGratidao()">💛 Salvar minha gratidão</button>
+    <div id="gratidao-salva" style="display:none; margin-top:14px; padding:14px; background:#fff9c4; border-radius:12px; font-weight:700; text-align:center; font-size:16px">
+      💛 Que lindo! Guardar momentos de gratidão faz bem ao coração! 🌟
+    </div>
+  </div>
+</section>
+
+<!-- MASCOTE -->
+<div class="mascote" id="mascote" onclick="mascoteFalar()" title="Clique para uma dica!" role="button" tabindex="0" aria-label="Mascote — clique para dicas">🦉</div>
+<div class="balao-mascote" id="balao">Olá! Sou o Professor Corujão! Clique em mim para dicas! 🌟</div>
+
+<script>
+// ===================== NAVEGAÇÃO =====================
+let pontos = 0;
+let atividadesFeitas = 0;
+const totalAtividades = 10;
+
+function irPara(id) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('ativa'));
+  document.getElementById(id).classList.add('ativa');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('ativo'));
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ===================== ACESSIBILIDADE =====================
+function alternarContraste() {
+  document.body.classList.toggle('alto-contraste');
+}
+
+function aumentarFonte() {
+  document.body.classList.toggle('fonte-grande');
+}
+
+function narrar() {
+  if ('speechSynthesis' in window) {
+    const secaoAtiva = document.querySelector('section.ativa');
+    const texto = secaoAtiva ? secaoAtiva.innerText.substring(0, 500) : 'Bem-vindo ao site de aprendizagem!';
+    const utter = new SpeechSynthesisUtterance(texto);
+    utter.lang = 'pt-BR';
+    utter.rate = 0.9;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utter);
+  }
+}
+
+// ===================== PONTOS =====================
+function adicionarPontos(qtd) {
+  pontos += qtd;
+  document.getElementById('pontos-texto').textContent = pontos + ' pontos';
+  atividadesFeitas = Math.min(atividadesFeitas + 1, totalAtividades);
+  const pct = (atividadesFeitas / totalAtividades) * 100;
+  document.getElementById('barra-prog').style.width = pct + '%';
+  document.getElementById('texto-prog').textContent = `${atividadesFeitas} de ${totalAtividades} atividades! Você está indo muito bem! 🚀`;
+  if (pontos >= 50 && pontos % 50 === 0) disparConfete();
+}
+
+// ===================== CONFETE =====================
+function disparConfete() {
+  const container = document.getElementById('confete');
+  container.style.display = 'block';
+  container.innerHTML = '';
+  const cores = ['#FFD93D','#FF6B35','#4CAF50','#2196F3','#9C27B0','#E91E8C'];
+  for (let i = 0; i < 80; i++) {
+    const p = document.createElement('div');
+    p.className = 'particula';
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      background: ${cores[Math.floor(Math.random()*cores.length)]};
+      width: ${6 + Math.random()*8}px;
+      height: ${6 + Math.random()*8}px;
+      animation-duration: ${1.5 + Math.random()*2}s;
+      animation-delay: ${Math.random()*0.5}s;
+    `;
+    container.appendChild(p);
+  }
+  setTimeout(() => { container.style.display = 'none'; }, 3000);
+}
+
+// ===================== QUIZ =====================
+function responderQuiz(btn, certa, feedbackId) {
+  const opcoes = btn.closest('.quiz-opcoes').querySelectorAll('.quiz-opcao');
+  opcoes.forEach(o => { o.disabled = true; o.style.cursor = 'default'; });
+  const feedback = document.getElementById(feedbackId);
+  feedback.style.display = 'block';
+  if (certa) {
+    btn.classList.add('certa');
+    feedback.className = 'feedback-quiz certa';
+    feedback.innerHTML = '✅ Correto! Muito bem! 🌟';
+    adicionarPontos(10);
+    setTimeout(disparConfete, 200);
+  } else {
+    btn.classList.add('errada');
+    feedback.className = 'feedback-quiz errada';
+    feedback.innerHTML = '❌ Não desta vez! Tente pensar com calma. 💪';
+    opcoes.forEach(o => { if (o !== btn) o.style.background = '#fff'; });
+    adicionarPontos(2);
+  }
+}
+
+// ===================== EMOÇÕES =====================
+function selecionarEmocao(el, nome, dica) {
+  document.querySelectorAll('.emocao-card').forEach(c => c.classList.remove('selecionada'));
+  el.classList.add('selecionada');
+  const resp = document.getElementById('resposta-emocao');
+  resp.style.display = 'block';
+  document.getElementById('texto-emocao').textContent = 'Você escolheu: ' + nome;
+  document.getElementById('dica-emocao').textContent = dica;
+  adicionarPontos(5);
+}
+
+// Termômetro
+(function criarTermometro() {
+  const container = document.getElementById('termometro-container');
+  if (!container) return;
+  const cores = ['#4CAF50','#8BC34A','#CDDC39','#FFEB3B','#FFC107','#FF9800','#FF5722','#F44336','#E91E63','#9C27B0'];
+  for (let i = 1; i <= 10; i++) {
+    const btn = document.createElement('button');
+    btn.style.cssText = `width:42px;height:42px;border-radius:50%;border:3px solid white;background:${cores[i-1]};cursor:pointer;font-weight:900;font-size:15px;color:white;box-shadow:0 2px 8px rgba(0,0,0,0.2);transition:transform 0.2s`;
+    btn.textContent = i;
+    btn.setAttribute('aria-label', `Intensidade ${i}`);
+    btn.onmouseover = () => btn.style.transform = 'scale(1.2)';
+    btn.onmouseleave = () => btn.style.transform = 'scale(1)';
+    btn.onclick = () => {
+      const msgs = {1:'Quase nada...',2:'Bem pouquinho.',3:'Um pouquinho.',4:'Mais ou menos.',5:'Moderado.',6:'Bastante.',7:'Muito!',8:'Muito intenso!',9:'Quase no limite!',10:'Muito intenso! Vamos respirar juntos? 🌬️'};
+      document.getElementById('texto-termometro').textContent = `Nível ${i}: ${msgs[i]}`;
+      adicionarPontos(3);
+    };
+    container.appendChild(btn);
+  }
+})();
+
+// ===================== EDITORES WEB =====================
+function executarHTML() {
+  const code = document.getElementById('editor-html').value;
+  const iframe = document.getElementById('preview-html');
+  iframe.srcdoc = code;
+  adicionarPontos(8);
+}
+
+function executarCSS() {
+  const code = document.getElementById('editor-css').value;
+  const iframe = document.getElementById('preview-css');
+  iframe.srcdoc = code;
+  adicionarPontos(8);
+}
+
+function executarJS() {
+  const code = document.getElementById('editor-js').value;
+  const iframe = document.getElementById('preview-js');
+  iframe.srcdoc = code;
+  adicionarPontos(8);
+}
+
+// ===================== CALCULADORA =====================
+let calcDisplay = '0';
+let calcNova = true;
+
+function calcBtn(val) {
+  const disp = document.getElementById('display-calc');
+  if (val === 'AC') { calcDisplay = '0'; calcNova = true; }
+  else if (val === '⌫') { calcDisplay = calcDisplay.slice(0,-1) || '0'; }
+  else if (val === '=') {
+    try {
+      calcDisplay = String(eval(calcDisplay));
+      adicionarPontos(5);
+    } catch(e) { calcDisplay = 'Erro'; }
+    calcNova = true;
+  } else {
+    if (calcNova && '0123456789.'.includes(val)) { calcDisplay = val; calcNova = false; }
+    else if (calcNova && '+-*/'.includes(val)) { /* continua */ calcNova = false; calcDisplay += val; }
+    else { calcDisplay += val; }
+    if (calcDisplay.length > 15) calcDisplay = calcDisplay.slice(0,15);
+  }
+  disp.textContent = calcDisplay;
+}
+
+// ===================== QUIZ MATEMÁTICA =====================
+let contaMat = {};
+
+function novaContaMat() {
+  const ops = ['+','-','*'];
+  const op = ops[Math.floor(Math.random()*ops.length)];
+  let a, b;
+  if (op === '*') { a = Math.floor(Math.random()*10)+1; b = Math.floor(Math.random()*10)+1; }
+  else { a = Math.floor(Math.random()*50)+1; b = Math.floor(Math.random()*50)+1; }
+  if (op === '-' && b > a) { let tmp=a; a=b; b=tmp; }
+  const resp = eval(`${a} ${op} ${b}`);
+  contaMat = {a, b, op, resp};
+  const simbolo = op === '*' ? '×' : op === '/' ? '÷' : op;
+  document.getElementById('mat-pergunta').textContent = `Quanto é ${a} ${simbolo} ${b}?`;
+  const erradas = new Set([resp]);
+  while (erradas.size < 4) erradas.add(resp + Math.floor(Math.random()*10)-5);
+  const opcoes = Array.from(erradas).sort(() => Math.random()-0.5);
+  const container = document.getElementById('mat-opcoes');
+  container.innerHTML = '';
+  document.getElementById('mat-quiz').style.display = 'none';
+  document.getElementById('mat-quiz').className = 'feedback-quiz';
+  opcoes.forEach(op2 => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opcao';
+    btn.textContent = op2;
+    btn.onclick = function() { responderQuiz(this, op2 === resp, 'mat-quiz'); };
+    container.appendChild(btn);
+  });
+}
+
+// ===================== TABUADA =====================
+(function criarBotoesTabuada() {
+  const container = document.getElementById('botoes-tabuada');
+  for (let i = 1; i <= 10; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'ferramenta-btn';
+    btn.textContent = i;
+    btn.onclick = () => mostrarTabuada(i);
+    container.appendChild(btn);
+  }
+})();
+
+function mostrarTabuada(num) {
+  const cont = document.getElementById('tabuada-resultado');
+  const html = document.getElementById('tabuada-conteudo');
+  cont.style.display = 'block';
+  const cores = ['#FFD93D','#FF6B35','#4CAF50','#2196F3','#9C27B0','#E91E8C','#00BCD4','#FF9800','#F44336','#795548'];
+  html.innerHTML = '';
+  for (let i = 1; i <= 10; i++) {
+    const card = document.createElement('div');
+    card.style.cssText = `background:${cores[(num-1)%cores.length]}22;border:2px solid ${cores[(num-1)%cores.length]};border-radius:10px;padding:10px;text-align:center;font-weight:800;font-size:15px`;
+    card.textContent = `${num} × ${i} = ${num*i}`;
+    html.appendChild(card);
+  }
+  adicionarPontos(5);
+}
+
+// ===================== PALAVRAS =====================
+const palavras = [
+  {palavra:'ESCOLA', silabas:['ES','CO','LA']},
+  {palavra:'AMIGO', silabas:['A','MI','GO']},
+  {palavra:'COMPUTADOR', silabas:['COM','PU','TA','DOR']},
+  {palavra:'NATUREZA', silabas:['NA','TU','RE','ZA']},
+  {palavra:'FAMÍLIA', silabas:['FA','MÍ','LI','A']},
+  {palavra:'INTERNET', silabas:['IN','TER','NET']},
+];
+
+let silabasSelecionadas = [];
+let palavraAtual = {};
+
+function novaPalavra() {
+  silabasSelecionadas = [];
+  palavraAtual = palavras[Math.floor(Math.random()*palavras.length)];
+  document.getElementById('palavra-alvo').textContent = palavraAtual.palavra;
+  document.getElementById('resposta-silabas').textContent = '';
+  document.getElementById('feedback-palavra').style.display = 'none';
+  const embaralhadas = [...palavraAtual.silabas].sort(()=>Math.random()-0.5);
+  const container = document.getElementById('silabas-embaralhadas');
+  container.innerHTML = '';
+  embaralhadas.forEach(sil => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opcao';
+    btn.style.cssText = 'font-size:20px;font-weight:900;padding:12px 20px;min-width:60px;text-align:center';
+    btn.textContent = sil;
+    btn.onclick = function() {
+      if (btn.classList.contains('usada')) return;
+      silabasSelecionadas.push(sil);
+      btn.classList.add('usada');
+      btn.style.opacity = '0.4';
+      document.getElementById('resposta-silabas').textContent = silabasSelecionadas.join('-');
+    };
+    container.appendChild(btn);
+  });
+}
+
+function verificarPalavra() {
+  const resp = silabasSelecionadas.join('');
+  const fb = document.getElementById('feedback-palavra');
+  fb.style.display = 'block';
+  if (resp === palavraAtual.palavra.replace(/Í/g,'Í')) {
+    fb.style.cssText = 'display:block;margin-top:12px;padding:12px;border-radius:10px;font-weight:700;font-size:16px;background:#e8f5e9;color:#2e7d32;border:2px solid #4caf50';
+    fb.innerHTML = '✅ Correto! Você formou a palavra certa! 🎉';
+    adicionarPontos(15);
+    disparConfete();
+  } else {
+    fb.style.cssText = 'display:block;margin-top:12px;padding:12px;border-radius:10px;font-weight:700;font-size:16px;background:#fff3e0;color:#e65100;border:2px solid #ff9800';
+    fb.innerHTML = '❌ Não foi dessa vez! Tente de novo! 💪';
+    silabasSelecionadas = [];
+    document.getElementById('resposta-silabas').textContent = '';
+    document.querySelectorAll('#silabas-embaralhadas button').forEach(b => {
+      b.classList.remove('usada');
+      b.style.opacity = '1';
+    });
+    adicionarPontos(3);
+  }
+}
+
+// ===================== LER TEXTO =====================
+function lerTexto() {
+  if (!('speechSynthesis' in window)) { alert('Seu navegador não suporta leitura em voz alta.'); return; }
+  const inputs = document.querySelectorAll('#portugues .input-escrita');
+  const nome = inputs[0].value || 'alguém';
+  const idade = inputs[1].value || 'alguns';
+  const gosta = inputs[2].value || 'muitas coisas';
+  const sonho = inputs[3].value || 'um futuro incrível';
+  const texto = `Meu nome é ${nome}. Tenho ${idade} anos. Gosto de ${gosta}. Meu sonho é ${sonho}.`;
+  const utter = new SpeechSynthesisUtterance(texto);
+  utter.lang = 'pt-BR';
+  speechSynthesis.cancel();
+  speechSynthesis.speak(utter);
+  adicionarPontos(5);
+}
+
+// ===================== CANVAS DESENHO =====================
+const canvas = document.getElementById('tela-desenho');
+const ctx = canvas ? canvas.getContext('2d') : null;
+let desenhando = false;
+let corAtual = '#2D2D2D';
+let ferramentaAtual = 'caneta';
+
+if (canvas) {
+  canvas.addEventListener('mousedown', startDraw);
+  canvas.addEventListener('mousemove', draw);
+  canvas.addEventListener('mouseup', () => desenhando = false);
+  canvas.addEventListener('mouseout', () => desenhando = false);
+  canvas.addEventListener('touchstart', e => { e.preventDefault(); startDraw(e.touches[0]); }, {passive:false});
+  canvas.addEventListener('touchmove', e => { e.preventDefault(); draw(e.touches[0]); }, {passive:false});
+  canvas.addEventListener('touchend', () => desenhando = false);
+
+  // fundo branco inicial
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
+
+function getPos(e) {
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  return {
+    x: ((e.clientX || e.pageX) - rect.left) * scaleX,
+    y: ((e.clientY || e.pageY) - rect.top) * scaleY
+  };
+}
+
+function startDraw(e) {
+  desenhando = true;
+  const pos = getPos(e);
+  ctx.beginPath();
+  ctx.moveTo(pos.x, pos.y);
+}
+
+function draw(e) {
+  if (!desenhando) return;
+  const pos = getPos(e);
+  ctx.lineWidth = document.getElementById('tamanho-pincel').value;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  if (ferramentaAtual === 'borracha') {
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = parseInt(document.getElementById('tamanho-pincel').value) * 3;
+  } else {
+    ctx.strokeStyle = corAtual;
+  }
+  ctx.lineTo(pos.x, pos.y);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(pos.x, pos.y);
+}
+
+function mudarCor(cor, btn) {
+  corAtual = cor;
+  ferramentaAtual = 'caneta';
+  document.querySelectorAll('.cor-btn').forEach(b => b.classList.remove('ativa'));
+  btn.classList.add('ativa');
+  document.getElementById('btn-caneta').classList.add('ativo');
+  document.getElementById('btn-borracha').classList.remove('ativo');
+}
+
+function selecionarFerramenta(ferramenta) {
+  ferramentaAtual = ferramenta;
+  document.getElementById('btn-caneta').classList.toggle('ativo', ferramenta === 'caneta');
+  document.getElementById('btn-borracha').classList.toggle('ativo', ferramenta === 'borracha');
+}
+
+function limparCanvas() {
+  if (confirm('Apagar o desenho? Não dá pra desfazer.')) {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+}
+
+function salvarDesenho() {
+  const link = document.createElement('a');
+  link.download = 'meu-desenho.png';
+  link.href = canvas.toDataURL();
+  link.click();
+  adicionarPontos(10);
+}
+
+function desenharTemplate(tipo) {
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = '#333';
+  ctx.lineWidth = 3;
+  irPara('desenho');
+  
+  if (tipo === 'sol') {
+    // Sol
+    ctx.beginPath();
+    ctx.arc(350, 200, 80, 0, Math.PI*2);
+    ctx.strokeStyle = '#FFD93D';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    // Raios
+    for (let i = 0; i < 12; i++) {
+      const ang = (i / 12) * Math.PI * 2;
+      const x1 = 350 + Math.cos(ang) * 95;
+      const y1 = 200 + Math.sin(ang) * 95;
+      const x2 = 350 + Math.cos(ang) * 120;
+      const y2 = 200 + Math.sin(ang) * 120;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+    // Rosto
+    ctx.beginPath(); ctx.arc(330, 185, 8, 0, Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(370, 185, 8, 0, Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(350, 215, 30, 0, Math.PI); ctx.stroke();
+  }
+  
+  if (tipo === 'arvore') {
+    // Tronco
+    ctx.strokeStyle = '#795548';
+    ctx.lineWidth = 20;
+    ctx.beginPath(); ctx.moveTo(350, 370); ctx.lineTo(350, 250); ctx.stroke();
+    // Copa
+    ctx.strokeStyle = '#4CAF50';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(350, 200, 80, 0, Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(290, 230, 55, 0, Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(410, 230, 55, 0, Math.PI*2); ctx.stroke();
+  }
+  
+  if (tipo === 'casa') {
+    // Base
+    ctx.strokeStyle = '#FF6B35';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(250, 220, 200, 150);
+    // Telhado
+    ctx.beginPath();
+    ctx.moveTo(230, 220);
+    ctx.lineTo(350, 130);
+    ctx.lineTo(470, 220);
+    ctx.stroke();
+    // Porta
+    ctx.strokeRect(330, 310, 40, 60);
+    // Janela
+    ctx.strokeRect(270, 250, 40, 40);
+    ctx.strokeRect(390, 250, 40, 40);
+  }
+  
+  adicionarPontos(5);
+}
+
+// ===================== RESPIRAÇÃO =====================
+let respiracaoAtiva = false;
+let respiracaoInterval;
+
+function iniciarRespiracao() {
+  if (respiracaoAtiva) {
+    respiracaoAtiva = false;
+    clearInterval(respiracaoInterval);
+    clearTimeout(window._respTimeout);
+    const circ = document.getElementById('circulo-resp');
+    circ.className = 'circulo-respiracao';
+    circ.innerHTML = 'Clique<br>para<br>começar';
+    document.getElementById('texto-resp').textContent = '';
+    document.getElementById('contagem-resp').textContent = '';
+    return;
+  }
+  respiracaoAtiva = true;
+  adicionarPontos(5);
+  let fase = 0;
+  const fases = [
+    {texto:'Inspire devagar...', classe:'inspirar', dur:4},
+    {texto:'Segure o ar...', classe:'', dur:2},
+    {texto:'Expire devagar...', classe:'expirar', dur:4},
+    {texto:'Descanse...', classe:'', dur:2},
+  ];
+  
+  function executarFase(i) {
+    if (!respiracaoAtiva) return;
+    const f = fases[i % fases.length];
+    const circ = document.getElementById('circulo-resp');
+    circ.className = 'circulo-respiracao ' + f.classe;
+    circ.innerHTML = f.texto.split(' ')[0] + '<br>' + (f.texto.split(' ').slice(1).join(' '));
+    document.getElementById('texto-resp').textContent = f.texto;
+    let cont = f.dur;
+    document.getElementById('contagem-resp').textContent = cont;
+    const countInt = setInterval(() => {
+      cont--;
+      if (cont > 0) document.getElementById('contagem-resp').textContent = cont;
+    }, 1000);
+    window._respTimeout = setTimeout(() => {
+      clearInterval(countInt);
+      executarFase(i + 1);
+    }, f.dur * 1000);
+  }
+  executarFase(0);
+}
+
+// ===================== SONS =====================
+let somAtivo = null;
+
+function tocarSom(tipo) {
+  document.getElementById('som-ativo').style.display = 'block';
+  const textos = {chuva:'🌧️ Imagine a chuva caindo levemente...', floresta:'🌿 Imagine pássaros cantando na floresta...', mar:'🌊 Imagine as ondas do mar chegando na praia...'};
+  document.getElementById('som-ativo').textContent = textos[tipo] || '▶️ Relaxe...';
+  adicionarPontos(5);
+  
+  // Criar som sintético com AudioContext
+  if (typeof AudioContext !== 'undefined' || typeof webkitAudioContext !== 'undefined') {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (somAtivo) { try { somAtivo.close(); } catch(e){} }
+      const ac = new AudioCtx();
+      somAtivo = ac;
+      
+      // Buffer de ruído branco como representação
+      const bufSize = ac.sampleRate * 2;
+      const buf = ac.createBuffer(1, bufSize, ac.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * 0.04;
+      
+      const source = ac.createBufferSource();
+      source.buffer = buf;
+      source.loop = true;
+      
+      const filter = ac.createBiquadFilter();
+      filter.type = tipo === 'mar' ? 'lowpass' : tipo === 'chuva' ? 'highpass' : 'bandpass';
+      filter.frequency.value = tipo === 'mar' ? 300 : tipo === 'chuva' ? 2000 : 1000;
+      
+      const gainNode = ac.createGain();
+      gainNode.gain.value = 0.3;
+      
+      source.connect(filter);
+      filter.connect(gainNode);
+      gainNode.connect(ac.destination);
+      source.start();
+      
+      // Parar após 30 segundos
+      setTimeout(() => { try { source.stop(); } catch(e){} }, 30000);
+    } catch(e) {}
+  }
+}
+
+// ===================== GRATIDÃO =====================
+function salvarGratidao() {
+  document.getElementById('gratidao-salva').style.display = 'block';
+  adicionarPontos(10);
+  disparConfete();
+}
+
+// ===================== MASCOTE =====================
+const dicasMascote = [
+  'Você está indo muito bem! Continue assim! 🌟',
+  'Respira fundo. Você consegue! 💪',
+  'Cada passo pequeno conta. 🐾',
+  'Errar faz parte de aprender! 🎓',
+  'Pausa: beba água e respire. 💧',
+  'Você é incrível do seu jeito! ✨',
+  'Pede ajuda quando precisar. Isso é força! 🤝',
+  'HTML, CSS e JS: você já conhece! 💻',
+];
+
+let dicaIdx = 0;
+
+function mascoteFalar() {
+  const balao = document.getElementById('balao');
+  balao.style.display = 'block';
+  balao.textContent = dicasMascote[dicaIdx % dicasMascote.length];
+  dicaIdx++;
+  if ('speechSynthesis' in window) {
+    const utter = new SpeechSynthesisUtterance(balao.textContent);
+    utter.lang = 'pt-BR';
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utter);
+  }
+  setTimeout(() => balao.style.display = 'none', 4000);
+}
+
+// Iniciar
+novaContaMat();
+novaPalavra();
+</script>
+</body>
+</html>
